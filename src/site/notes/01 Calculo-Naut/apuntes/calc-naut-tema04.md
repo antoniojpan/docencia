@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-09-28T10:35:58.018+02:00","updated":"2026-10-26T07:32:36.998+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-01T07:48:01.517+01:00","updated":"2026-12-01T07:47:56.001+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|volver al índice]]
@@ -40,6 +40,96 @@ Dada una lámina $\Omega$ con función de densidad superficial $\sigma(x,y)$:
     - $M_y = \iint_{\Omega} x \cdot \sigma(x,y) \, dA$
     Nota: Si la densidad es constante, el centro de gravedad se llama centroide.
 
+En los ejemplos siguientes los dominios presentan una dificultad creciente. Antes de calcular, conviene dibujar cada región y decidir cómo describirla.
+
+> [!example] Ejemplo 1: volumen sobre un trapecio
+> Calcular el volumen del sólido situado sobre la región $\Omega$ limitada por $x=0$, $y=0$, $y=2$ y $x+y=4$, y comprendido entre $z=0$ y $z=1+x$.
+>
+> La región es el trapecio de vértices $(0,0)$, $(4,0)$, $(2,2)$ y $(0,2)$. Recorriéndola mediante franjas horizontales, para cada $y\in[0,2]$, la variable $x$ va desde $0$ hasta $4-y$:
+> $$\Omega=\{(x,y):0\le y\le 2,\quad 0\le x\le 4-y\}.$$
+>
+> ![calc-naut-tema04-region-trapecio.png\|500](/img/user/imagenes/calc-naut-tema04-region-trapecio.png)
+>
+> Por tanto,
+> $$V=\int_0^2\int_0^{4-y}(1+x)\,dx\,dy
+> =\int_0^2\left[x+\frac{x^2}{2}\right]_{x=0}^{x=4-y}dy
+> =\int_0^2\left(12-5y+\frac{y^2}{2}\right)dy.$$
+> Integrando respecto de $y$:
+> $$V=\left[12y-\frac{5y^2}{2}+\frac{y^3}{6}\right]_0^2
+> =24-10+\frac{4}{3}=\boxed{\frac{46}{3}}.$$
+
+> [!example] Ejemplo 2: área entre una recta y una parábola
+> Calcular el área de la región $\Omega$ encerrada entre la parábola $y=x^2$ y la recta $y=x+2$.
+>
+> Primero se determinan los puntos de corte:
+> $$x^2=x+2\quad\Longleftrightarrow\quad x^2-x-2=0
+> \quad\Longleftrightarrow\quad x=-1\ \text{o}\ x=2.$$
+> Entre estos valores, la recta está por encima de la parábola. Así, la región se describe como una región de tipo I:
+> $$\Omega=\{(x,y):-1\le x\le 2,\quad x^2\le y\le x+2\}.$$
+>
+> ![calc-naut-tema04-region-parabola-recta.png\|500](/img/user/imagenes/calc-naut-tema04-region-parabola-recta.png)
+>
+> Su área es
+> $$A=\int_{-1}^{2}\int_{x^2}^{x+2}1\,dy\,dx
+> =\int_{-1}^{2}(x+2-x^2)\,dx
+> =\left[\frac{x^2}{2}+2x-\frac{x^3}{3}\right]_{-1}^{2}
+> =\boxed{\frac{9}{2}}.$$
+
+> [!example] Ejemplo 3: masa de una lámina con un dominio que hay que dividir
+> Una lámina ocupa la región en forma de L
+> $$\Omega=\bigl([0,2]\times[0,1]\bigr)\cup\bigl([0,1]\times[1,3]\bigr),$$
+> y su densidad superficial es $\sigma(x,y)=x+y$. Calcular su masa.
+>
+> ![calc-naut-tema04-region-l.png\|500](/img/user/imagenes/calc-naut-tema04-region-l.png)
+>
+> Una sola integral iterada no basta para recorrer la región mediante franjas horizontales: para $0\le y\le 1$, $x$ llega hasta $2$, mientras que para $1\le y\le 3$, $x$ solo llega hasta $1$. Por ello, se divide la región en dos rectángulos:
+> $$M=\int_0^1\int_0^2(x+y)\,dx\,dy
+> +\int_1^3\int_0^1(x+y)\,dx\,dy.$$
+> Calculamos cada sumando:
+> $$\int_0^1\int_0^2(x+y)\,dx\,dy
+> =\int_0^1(2+2y)\,dy=3,$$
+> $$\int_1^3\int_0^1(x+y)\,dx\,dy
+> =\int_1^3\left(\frac12+y\right)dy=5.$$
+> Por tanto, la masa total es
+> $$M=3+5=\boxed{8}.$$
+
+> [!example] Ejemplo 4: centroide de una región limitada por dos curvas
+> Calcular el centroide de la región limitada por $x=0$, la parábola $y=x^2$ y la recta $y=2-x$.
+>
+> La parábola y la recta se cortan en el primer cuadrante cuando
+> $$x^2=2-x\quad\Longleftrightarrow\quad x^2+x-2=0,$$
+> es decir, en $x=1$ (la otra solución, $x=-2$, no pertenece a la región). La descripción vertical de la región es
+> $$\Omega=\{(x,y):0\le x\le 1,\quad x^2\le y\le 2-x\}.$$
+>
+> ![calc-naut-tema04-region-centroide.png\|500](/img/user/imagenes/calc-naut-tema04-region-centroide.png)
+>
+> Como la densidad es constante, podemos tomar $\sigma=1$. El área es
+> $$A=\int_0^1(2-x-x^2)\,dx
+> =\left[2x-\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1
+> =\frac{7}{6}.$$
+> Para calcular $\bar{x}$, obtenemos primero el momento respecto del eje $y$:
+> $$M_y=\iint_{\Omega}x\,dA
+> =\int_0^1x(2-x-x^2)\,dx
+> =\int_0^1(2x-x^2-x^3)\,dx
+> =1-\frac13-\frac14=\frac{5}{12}.$$
+> Análogamente, el momento respecto del eje $x$ es
+> $$M_x=\iint_{\Omega}y\,dA
+> =\int_0^1\left[\frac{y^2}{2}\right]_{y=x^2}^{y=2-x}dx
+> =\frac12\int_0^1\bigl((2-x)^2-x^4\bigr)\,dx
+> =\boxed{\frac{16}{15}}.$$
+> En consecuencia,
+> $$\bar{x}=\frac{M_y}{A}=\frac{5/12}{7/6}=\frac{5}{14},
+> \qquad
+> \bar{y}=\frac{M_x}{A}=\frac{16/15}{7/6}=\frac{32}{35},$$
+> y el centroide es
+> $$\boxed{(\bar{x},\bar{y})=\left(\frac{5}{14},\frac{32}{35}\right)}.$$
+>
+> Si quisiéramos recorrer esta misma región mediante franjas horizontales, tendríamos que dividirla en dos:
+> $$\Omega=\{(x,y):0\le y\le 1,\ 0\le x\le\sqrt{y}\}
+> \;\cup\;
+> \{(x,y):1\le y\le 2,\ 0\le x\le 2-y\}.$$
+> Esto muestra que elegir adecuadamente la descripción del dominio puede evitar una integral adicional.
+
 ---
 
 ## 2. Integrales Triples
@@ -50,16 +140,16 @@ Se calculan de forma análoga a las dobles, usando el Teorema de Fubini.
     
     $$\iiint_{\Omega} f(x,y,z) \, dV = \int_a^b \int_c^d \int_e^f f(x,y,z) \, dz \, dy \, dx \quad \text{(y los otros 5 órdenes)}$$
     
-Ejemplo: 
-Calcular la integral de la función $f(x,y,z) = x + yz$ sobre la caja $B = [0,1] \times [0,2] \times [0,1]$.
-Al ser una caja rectangular, los límites son constantes. Podemos elegir cualquier orden. Usaremos el orden $dz\,dy\,dx$.
-
-$$I = \int_0^1 \int_0^2 \int_0^1 (x + yz) \, dz \, dy \, dx$$
-
-**Resolución paso a paso:**
-    $$\int_0^1 (x + yz) \, dz = \left[ xz + y\frac{z^2}{2} \right]_{z=0}^{z=1} = \left(x(1) + \frac{y}{2}\right) - 0 = x + \frac{y}{2}$$
-    $$\int_0^2 \left( x + \frac{y}{2} \right) \, dy = \left[ xy + \frac{y^2}{4} \right]_{y=0}^{y=2} = \left(2x + \frac{4}{4}\right) - 0 = 2x + 1$$
-        $$\int_0^1 (2x + 1) \, dx = \left[ x^2 + x \right]_0^1 = (1+1) - 0 = \mathbf{2}$$
+> [!example] Ejemplo: integral triple sobre una caja rectangular
+> Calcular la integral de la función $f(x,y,z) = x + yz$ sobre la caja $B = [0,1] \times [0,2] \times [0,1]$.
+> Al ser una caja rectangular, los límites son constantes. Podemos elegir cualquier orden. Usaremos el orden $dz\,dy\,dx$.
+>
+> $$I = \int_0^1 \int_0^2 \int_0^1 (x + yz) \, dz \, dy \, dx$$
+>
+> **Resolución paso a paso:**
+> $$\int_0^1 (x + yz) \, dz = \left[ xz + y\frac{z^2}{2} \right]_{z=0}^{z=1} = \left(x(1) + \frac{y}{2}\right) - 0 = x + \frac{y}{2}$$
+> $$\int_0^2 \left( x + \frac{y}{2} \right) \, dy = \left[ xy + \frac{y^2}{4} \right]_{y=0}^{y=2} = \left(2x + \frac{4}{4}\right) - 0 = 2x + 1$$
+> $$\int_0^1 (2x + 1) \, dx = \left[ x^2 + x \right]_0^1 = (1+1) - 0 = \mathbf{2}$$
     
 
 - Sobre Regiones Generales: Si $W \subset \mathbb{R}^3$ se proyecta sobre una región $\Omega$ en el plano $XY$, y está limitada superior e inferiormente por $z=u_2(x,y)$ y $z=u_1(x,y)$:
@@ -67,55 +157,53 @@ $$I = \int_0^1 \int_0^2 \int_0^1 (x + yz) \, dz \, dy \, dx$$
     $$\iiint_W f(x,y,z) \, dV = \iint_{\Omega} \left( \int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z) \, dz \right) dA$$
     - Otra forma de hacerlo consiste en  proyectar sobre el eje $z$, dando lugar a un intervalo $[a,b]$, y luego integrar la sección horizontal (rebanadas) $\Omega_z$ resultante para cada $z$:
     $$\iiint_W f(x,y,z) \, dV = \int_a^b \left( \iint_{\Omega(z)} f(x,y,z) \, dA \right) dz$$
-    Ejemplo: Imagina un tetraedro (una pirámide triangular) limitado por los planos coordenados ($x=0, y=0, z=0$) y el plano inclinado $x + y + z = 1$.
-
-El objetivo: Calcular $\iiint_W 2z \, dV$ usando el método de rebanadas horizontales.
-
-- **Límites de $z$:** El sólido va desde el suelo ($z=0$) hasta el pico más alto donde $x=0, y=0$, por lo que $z=1$. El intervalo es $[0,1]$.
-    
-- **La sección $\Omega(z)$:** Para un $z$ fijo, cortamos la pirámide horizontalmente. La forma resultante es un **triángulo** en el plano $XY$ limitado por $x=0$, $y=0$ y la recta $x+y = 1-z$ (despejando de la ecuación del plano).
-    
-
-Planteamiento:
-
-La integral se ve así: $\int_0^1 \left[ \iint_{\Omega(z)} f(x,y,z) \, dA \right] dz$
-
-1. Resolvemos primero la integral doble (la rebanada):
-    
-    Como la función a integrar es $2z$, y dentro de la integral doble $z$ es una constante, podemos sacarla fuera de la integral interior:
-    
-    $$\iint_{\Omega(z)} 2z \, dA = 2z \cdot \iint_{\Omega(z)} 1 \, dA = 2z \cdot \text{Área}(\Omega(z))$$
-    
-    Nota: $\iint 1 dA$ es simplemente el área de la región.
-    
-    La región $\Omega(z)$ es un triángulo rectángulo con catetos de longitud $(1-z)$.
-    
-    $$\text{Área} = \frac{\text{base} \cdot \text{altura}}{2} = \frac{(1-z)(1-z)}{2} = \frac{(1-z)^2}{2}$$
-    
-    Por tanto, el resultado de la integral interior es:
-    
-    $$2z \cdot \frac{(1-z)^2}{2} = z(1-z)^2$$
-    
-2. Resolvemos la integral exterior (respecto a $z$):
-    
-    Ahora integramos ese resultado desde $z=0$ hasta $z=1$:
-    
-    $$I = \int_0^1 z(1-z)^2 \, dz$$
-    
-    Expandimos el binomio: $(1-z)^2 = 1 - 2z + z^2$. Multiplicamos por $z$:
-    
-    $$I = \int_0^1 (z - 2z^2 + z^3) \, dz$$
-    
-    Calculamos la primitiva:
-    
-    $$\left[ \frac{z^2}{2} - \frac{2z^3}{3} + \frac{z^4}{4} \right]_0^1 = \frac{1}{2} - \frac{2}{3} + \frac{1}{4}$$
-    
-    Mínimo común múltiplo (12):
-    
-    $$\frac{6}{12} - \frac{8}{12} + \frac{3}{12} = \frac{1}{12}$$
-    
-
-**Resultado Final:** $\mathbf{\frac{1}{12}}$
+> [!example] Ejemplo: integral triple sobre un tetraedro mediante rebanadas
+> Imagina un tetraedro (una pirámide triangular) limitado por los planos coordenados ($x=0, y=0, z=0$) y el plano inclinado $x + y + z = 1$.
+>
+> El objetivo: Calcular $\iiint_W 2z \, dV$ usando el método de rebanadas horizontales.
+>
+> - **Límites de $z$:** El sólido va desde el suelo ($z=0$) hasta el pico más alto donde $x=0, y=0$, por lo que $z=1$. El intervalo es $[0,1]$.
+> - **La sección $\Omega(z)$:** Para un $z$ fijo, cortamos la pirámide horizontalmente. La forma resultante es un **triángulo** en el plano $XY$ limitado por $x=0$, $y=0$ y la recta $x+y = 1-z$ (despejando de la ecuación del plano).
+>
+> Planteamiento:
+>
+> La integral se ve así: $\int_0^1 \left[ \iint_{\Omega(z)} f(x,y,z) \, dA \right] dz$
+>
+> 1. Resolvemos primero la integral doble (la rebanada):
+>
+>    Como la función a integrar es $2z$, y dentro de la integral doble $z$ es una constante, podemos sacarla fuera de la integral interior:
+>
+>    $$\iint_{\Omega(z)} 2z \, dA = 2z \cdot \iint_{\Omega(z)} 1 \, dA = 2z \cdot \text{Área}(\Omega(z))$$
+>
+>    Nota: $\iint 1 dA$ es simplemente el área de la región.
+>
+>    La región $\Omega(z)$ es un triángulo rectángulo con catetos de longitud $(1-z)$.
+>
+>    $$\text{Área} = \frac{\text{base} \cdot \text{altura}}{2} = \frac{(1-z)(1-z)}{2} = \frac{(1-z)^2}{2}$$
+>
+>    Por tanto, el resultado de la integral interior es:
+>
+>    $$2z \cdot \frac{(1-z)^2}{2} = z(1-z)^2$$
+>
+> 2. Resolvemos la integral exterior (respecto a $z$):
+>
+>    Ahora integramos ese resultado desde $z=0$ hasta $z=1$:
+>
+>    $$I = \int_0^1 z(1-z)^2 \, dz$$
+>
+>    Expandimos el binomio: $(1-z)^2 = 1 - 2z + z^2$. Multiplicamos por $z$:
+>
+>    $$I = \int_0^1 (z - 2z^2 + z^3) \, dz$$
+>
+>    Calculamos la primitiva:
+>
+>    $$\left[ \frac{z^2}{2} - \frac{2z^3}{3} + \frac{z^4}{4} \right]_0^1 = \frac{1}{2} - \frac{2}{3} + \frac{1}{4}$$
+>
+>    Mínimo común múltiplo (12):
+>
+>    $$\frac{6}{12} - \frac{8}{12} + \frac{3}{12} = \frac{1}{12}$$
+>
+> **Resultado Final:** $\mathbf{\frac{1}{12}}$
 
 ### Aplicaciones en Sólidos (3D)
 
@@ -137,39 +225,37 @@ Es un cambio de variable específico para simetría circular.
 - **Transformación:** $x = r \cos \theta$, $y = r \sin \theta$ 
 - **Jacobiano:** $J(r, \theta) = r$
 - **Elemento de área:** $dA = r \, dr \, d\theta$
-##### Ejemplo: volumen bajo un Paraboloide
-
-Imagina que queremos calcular la integral doble de la función $f(x, y) = x^2 + y^2$ sobre una región $D$, donde $D$ es un círculo centrado en el origen con radio 2.
-
-$$I = \iint_D (x^2 + y^2) \, dA$$
-Si intentáramos resolver esto con $x$ e $y$, la integral se vería así:
-$$\int_{-2}^{2} \int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} (x^2 + y^2) \, dy \, dx$$
-
-Resolver esas raíces cuadradas dentro de la integral es largo y complicado.
-Transformaremos todo a términos de radio ($r$) y ángulo ($\theta$).
-1.  **Cambio de Variables:** $x^2 + y^2$ se convierte en $r^2$.
-2.  **El Diferencial de Área:** $dA$ no es solo $dr \, d\theta$. Debes multiplicar por el Jacobiano, que es **$r$**.
-    $$dx \, dy \Rightarrow r \, dr \, d\theta$$
-3.  **Nuevos Límites:**
-    * **Radio ($r$):** Como es un círculo de radio 2, $r$ va de $0$ a $2$.
-    * **Ángulo ($\theta$):** Como es el círculo completo, $\theta$ da la vuelta entera, de $0$ a $2\pi$.
-
-
-Sustituimos todo en la integral original:
-$$I = \int_{0}^{2\pi} \int_{0}^{2} \underbrace{(r^2)}_{\text{función}} \cdot \underbrace{r \, dr \, d\theta}_{\text{dA (con el Jacobiano)}}$$
-$$I = \int_{0}^{2\pi} \int_{0}^{2} r^3 \, dr \, d\theta$$
-
-**Paso A: Integral interna (respecto a $r$)**
-Integramos $r^3$:
-$$\left[ \frac{r^4}{4} \right]_{0}^{2} = \frac{2^4}{4} - \frac{0^4}{4} = \frac{16}{4} = 4$$
-
-**Paso B: Integral externa (respecto a $\theta$)**
-Ahora integramos la constante que nos quedó ($4$):
-$$\int_{0}^{2\pi} 4 \, d\theta = \left[ 4\theta \right]_{0}^{2\pi}$$
-$$= 4(2\pi) - 4(0)$$
-
-**Resultado Final:**
-$$8\pi$$
+> [!example] Ejemplo: volumen bajo un paraboloide
+> Imagina que queremos calcular la integral doble de la función $f(x, y) = x^2 + y^2$ sobre una región $D$, donde $D$ es un círculo centrado en el origen con radio 2.
+>
+> $$I = \iint_D (x^2 + y^2) \, dA$$
+> Si intentáramos resolver esto con $x$ e $y$, la integral se vería así:
+> $$\int_{-2}^{2} \int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} (x^2 + y^2) \, dy \, dx$$
+>
+> Resolver esas raíces cuadradas dentro de la integral es largo y complicado.
+> Transformaremos todo a términos de radio ($r$) y ángulo ($\theta$).
+> 1.  **Cambio de Variables:** $x^2 + y^2$ se convierte en $r^2$.
+> 2.  **El Diferencial de Área:** $dA$ no es solo $dr \, d\theta$. Debes multiplicar por el Jacobiano, que es **$r$**.
+>    $$dx \, dy \Rightarrow r \, dr \, d\theta$$
+> 3.  **Nuevos Límites:**
+>    * **Radio ($r$):** Como es un círculo de radio 2, $r$ va de $0$ a $2$.
+>    * **Ángulo ($\theta$):** Como es el círculo completo, $\theta$ da la vuelta entera, de $0$ a $2\pi$.
+>
+> Sustituimos todo en la integral original:
+> $$I = \int_{0}^{2\pi} \int_{0}^{2} \underbrace{(r^2)}_{\text{función}} \cdot \underbrace{r \, dr \, d\theta}_{\text{dA (con el Jacobiano)}}$$
+> $$I = \int_{0}^{2\pi} \int_{0}^{2} r^3 \, dr \, d\theta$$
+>
+> **Paso A: Integral interna (respecto a $r$)**
+> Integramos $r^3$:
+> $$\left[ \frac{r^4}{4} \right]_{0}^{2} = \frac{2^4}{4} - \frac{0^4}{4} = \frac{16}{4} = 4$$
+>
+> **Paso B: Integral externa (respecto a $\theta$)**
+> Ahora integramos la constante que nos quedó ($4$):
+> $$\int_{0}^{2\pi} 4 \, d\theta = \left[ 4\theta \right]_{0}^{2\pi}$$
+> $$= 4(2\pi) - 4(0)$$
+>
+> **Resultado Final:**
+> $$8\pi$$
 
 
 ### Coordenadas Cilíndricas (en 3D)

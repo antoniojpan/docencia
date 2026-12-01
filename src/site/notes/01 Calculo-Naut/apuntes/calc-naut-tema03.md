@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema03/","created":"2026-11-17T16:38:48.232+01:00","updated":"2026-11-17T16:38:42.369+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema03/","created":"2026-12-01T07:44:51.497+01:00","updated":"2026-12-01T07:44:39.727+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|volver al índice]]
@@ -17,13 +17,17 @@
 Las funciones de varias variables dependen de más de una entrada y/o devuelven varios valores. Se clasifican según sus espacios de origen y llegada:
 
 - **Campos escalares ($f: \mathbb{R}^N \to \mathbb{R}$):** asignan un único valor numérico a cada punto.
-  - *Ejemplo náutico:* la profundidad del fondo marino en cada posición $(x,y)$ de la carta náutica (las isóbatas son sus curvas de nivel).
+  > [!example] Ejemplo náutico: campo escalar
+  > La profundidad del fondo marino en cada posición $(x,y)$ de la carta náutica (las isóbatas son sus curvas de nivel).
 - **Curvas en el plano o en el espacio ($\mathbf{g}: \mathbb{R} \to \mathbb{R}^N$):** dependen de una única variable (habitualmente el tiempo $t$) y devuelven una posición.
-  - *Ejemplo náutico:* la derrota del buque, $t \mapsto (x(t), y(t))$.
+  > [!example] Ejemplo náutico: curva parametrizada
+  > La derrota del buque, $t \mapsto (x(t), y(t))$.
 - **Campos vectoriales en el plano ($\mathbf{f}: \mathbb{R}^2 \to \mathbb{R}^2$):** asignan un vector a cada punto del plano.
-  - *Ejemplo náutico:* el viento $(u,v)$ en cada posición $(x,y)$.
+  > [!example] Ejemplo náutico: campo vectorial plano
+  > El viento $(u,v)$ en cada posición $(x,y)$.
 - **Campos vectoriales en el espacio ($\mathbf{f}: \mathbb{R}^3 \to \mathbb{R}^3$):** dan un vector en cada punto del espacio.
-  - *Ejemplo náutico:* la corriente marina o la velocidad del aire $(u,v,w)$ en un punto $(x,y,z)$.
+  > [!example] Ejemplo náutico: campo vectorial espacial
+  > La corriente marina o la velocidad del aire $(u,v,w)$ en un punto $(x,y,z)$.
 
 En el tema 4 trabajamos sobre todo con el primer tipo (campos escalares), pero conviene conocer los otros dos porque aparecen constantemente en navegación.
 
@@ -115,11 +119,12 @@ Que existan las derivadas parciales **no garantiza** la diferenciabilidad: la fu
 - Diferenciable $\implies$ continua.
 - Diferenciable $\implies$ existen todas las derivadas parciales (el recíproco es falso).
 
-**Ejemplo:** Sea $f(x,y)=x^2+y^3-5$ en $P_0=(1,3)$.
-
-1. Valor en el punto: $f(1,3)=1+27-5=23$.
-2. Derivadas parciales: $f_x=2x$, $f_y=3y^2$; en $(1,3)$, $f_x(1,3)=2$ y $f_y(1,3)=27$.
-3. Como $f_x$ y $f_y$ son continuas en todo $\mathbb{R}^2$, $f$ es diferenciable en $(1,3)$ y en cualquier otro punto.
+> [!example] Ejemplo: diferenciabilidad
+> Sea $f(x,y)=x^2+y^3-5$ en $P_0=(1,3)$.
+>
+> 1. Valor en el punto: $f(1,3)=1+27-5=23$.
+> 2. Derivadas parciales: $f_x=2x$, $f_y=3y^2$; en $(1,3)$, $f_x(1,3)=2$ y $f_y(1,3)=27$.
+> 3. Como $f_x$ y $f_y$ son continuas en todo $\mathbb{R}^2$, $f$ es diferenciable en $(1,3)$ y en cualquier otro punto.
 
 ### 3.3. Plano Tangente y Recta Normal
 
@@ -131,10 +136,11 @@ $$z-z_0=\frac{\partial f}{\partial x}(x_0,y_0)(x-x_0)+\frac{\partial f}{\partial
 **Recta normal** (perpendicular al plano tangente):
 $$(x,y,z)=(x_0,y_0,z_0)+t\,\bigl(f_x(x_0,y_0),\,f_y(x_0,y_0),\,-1\bigr)$$
 
-**Ejemplo (continuación):** para $f(x,y)=x^2+y^3-5$ en $(1,3)$, con $z_0=23$:
-$$z-23=2(x-1)+27(y-3)\quad\Longrightarrow\quad z=2x+27y-60$$
-y la recta normal:
-$$(x,y,z)=(1,3,23)+t\,(2,27,-1)$$
+> [!example] Ejemplo (continuación): plano tangente y recta normal
+> Para $f(x,y)=x^2+y^3-5$ en $(1,3)$, con $z_0=23$:
+> $$z-23=2(x-1)+27(y-3)\quad\Longrightarrow\quad z=2x+27y-60$$
+> y la recta normal:
+> $$(x,y,z)=(1,3,23)+t\,(2,27,-1)$$
 
 ## 4. Operadores Diferenciales
 
@@ -250,15 +256,16 @@ Es decir, **el gradiente es perpendicular a las curvas de nivel**: $\nabla f$ ap
 
 Muchos problemas de navegación consisten en encontrar el mejor valor de una magnitud: minimizar el consumo de combustible o el tiempo de travesía, o maximizar la velocidad alcanzada. Cuando las variables pueden tomar valores libremente, sin ninguna restricción, buscamos **extremos sin ligaduras**. Geométricamente, se trata de localizar los valles, las cumbres y los puntos de silla de la superficie $z=f(x,y)$, distinguiendo su naturaleza mediante las derivadas de segundo orden.
 
-**Ejemplo sencillo.** Hay que elegir la ubicación $(x,y)$ de un depósito que abastecerá a dos puertos situados en $A=(1,0)$ y $B=(0,1)$. Por ahora podemos instalarlo en cualquier punto, incluso en el mar. Como modelo simplificado del coste logístico, minimizamos la suma de las distancias al cuadrado:
-$$f(x,y)=(x-1)^2+y^2+x^2+(y-1)^2=2\left(x-\frac12\right)^2+2\left(y-\frac12\right)^2+1.$$
-El mínimo se alcanza en $P=(\frac12,\frac12)$, el punto medio entre ambos puertos.
-
-![optimizacion-sin-ligaduras.png\|500](/img/user/imagenes/optimizacion-sin-ligaduras.png)
-
-Las curvas de nivel del coste son circunferencias centradas en $P$: el mínimo sin ligaduras se encuentra en su centro común.
-
-![optimizacion-sin-ligaduras-niveles.png\|500](/img/user/imagenes/optimizacion-sin-ligaduras-niveles.png)
+> [!example] Ejemplo sencillo: minimización sin ligaduras
+> Hay que elegir la ubicación $(x,y)$ de un depósito que abastecerá a dos puertos situados en $A=(1,0)$ y $B=(0,1)$. Por ahora podemos instalarlo en cualquier punto, incluso en el mar. Como modelo simplificado del coste logístico, minimizamos la suma de las distancias al cuadrado:
+> $$f(x,y)=(x-1)^2+y^2+x^2+(y-1)^2=2\left(x-\frac12\right)^2+2\left(y-\frac12\right)^2+1.$$
+> El mínimo se alcanza en $P=(\frac12,\frac12)$, el punto medio entre ambos puertos.
+>
+> ![optimizacion-sin-ligaduras.png\|500](/img/user/imagenes/optimizacion-sin-ligaduras.png)
+>
+> Las curvas de nivel del coste son circunferencias centradas en $P$: el mínimo sin ligaduras se encuentra en su centro común.
+>
+> ![optimizacion-sin-ligaduras-niveles.png\|500](/img/user/imagenes/optimizacion-sin-ligaduras-niveles.png)
 
 Para hallar los extremos relativos (máximos y mínimos locales) de $f(x,y)$:
 
@@ -277,31 +284,34 @@ $$H(x,y)=\begin{pmatrix}f_{xx}&f_{xy}\\ f_{yx}&f_{yy}\end{pmatrix},\qquad D(x,y)
 
 ### 5.2. Ejemplos Resueltos Paso a Paso
 
-**Ejemplo:** Estudiar los extremos de $f(x,y)=5-x^2-y^2$.
+> [!example] Ejemplo: extremos de $f(x,y)=5-x^2-y^2$
+> Estudiar los extremos de $f(x,y)=5-x^2-y^2$.
+>
+> 1. $\nabla f=(-2x,-2y)=(0,0)\implies (0,0)$ es el único punto crítico.
+> 2. $f_{xx}=-2$, $f_{xy}=0$, $f_{yy}=-2$, luego $H=\begin{pmatrix}-2&0\\0&-2\end{pmatrix}$ y $D=4>0$.
+> 3. $D>0$ y $f_{xx}<0$: en $(0,0)$ hay un **máximo local**, con $f(0,0)=5$.
 
-1. $\nabla f=(-2x,-2y)=(0,0)\implies (0,0)$ es el único punto crítico.
-2. $f_{xx}=-2$, $f_{xy}=0$, $f_{yy}=-2$, luego $H=\begin{pmatrix}-2&0\\0&-2\end{pmatrix}$ y $D=4>0$.
-3. $D>0$ y $f_{xx}<0$: en $(0,0)$ hay un **máximo local**, con $f(0,0)=5$.
-
-**Ejemplo:** Estudiar los extremos de $f(x,y)=x^3+y^3-3xy$.
-
-1. $f_x=3x^2-3y=0\implies y=x^2$; $f_y=3y^2-3x=0\implies x^4=x$, de donde $x=0$ o $x=1$. Puntos críticos: $(0,0)$ y $(1,1)$.
-2. $H(x,y)=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$.
-3. En $(0,0)$: $D=-9<0\implies$ **punto de silla**. En $(1,1)$: $D=27>0$ y $f_{xx}=6>0\implies$ **mínimo local** ($f(1,1)=-1$).
+> [!example] Ejemplo: extremos de $f(x,y)=x^3+y^3-3xy$
+> Estudiar los extremos de $f(x,y)=x^3+y^3-3xy$.
+>
+> 1. $f_x=3x^2-3y=0\implies y=x^2$; $f_y=3y^2-3x=0\implies x^4=x$, de donde $x=0$ o $x=1$. Puntos críticos: $(0,0)$ y $(1,1)$.
+> 2. $H(x,y)=\begin{pmatrix}6x&-3\\-3&6y\end{pmatrix}$.
+> 3. En $(0,0)$: $D=-9<0\implies$ **punto de silla**. En $(1,1)$: $D=27>0$ y $f_{xx}=6>0\implies$ **mínimo local** ($f(1,1)=-1$).
 
 ### 6.3. Extremos Condicionados: Multiplicadores de Lagrange
 
 En la práctica, las variables no suelen ser independientes: al diseñar una ruta o distribuir recursos hay que respetar condiciones como mantener una distancia fija, seguir una derrota determinada o no superar el combustible disponible. En la **optimización con ligaduras** solo consideramos los puntos que cumplen esas restricciones, y el método de Lagrange permite encontrar los candidatos a máximos y mínimos comparando cómo varían la función objetivo y la ligadura.
 
-**Ejemplo sencillo.** Consideremos la misma situación, pero ahora el depósito estará en un nuevo puerto, de modo que deberá situarse sobre la costa. En nuestro modelo, el tramo de costa entre $A$ y $B$ es el arco $x^2+y^2=1$, con $x,y\geq 0$. Mantenemos la misma función de coste $f$ y añadimos esta ligadura. Las condiciones de Lagrange implican $x=y$; junto con $x^2+y^2=1$, se obtiene el nuevo puerto $P=(\frac{1}{\sqrt2},\frac{1}{\sqrt2})$.
+> [!example] Ejemplo sencillo: minimización con una ligadura
+> Consideremos la misma situación, pero ahora el depósito estará en un nuevo puerto, de modo que deberá situarse sobre la costa. En nuestro modelo, el tramo de costa entre $A$ y $B$ es el arco $x^2+y^2=1$, con $x,y\geq 0$. Mantenemos la misma función de coste $f$ y añadimos esta ligadura. Las condiciones de Lagrange implican $x=y$; junto con $x^2+y^2=1$, se obtiene el nuevo puerto $P=(\frac{1}{\sqrt2},\frac{1}{\sqrt2})$.
+>
+> ![optimizacion-con-ligaduras.png\|500](/img/user/imagenes/optimizacion-con-ligaduras.png)
+>
+> Al añadir la ligadura, el óptimo es el punto de contacto entre la costa y la curva de nivel de menor coste que la alcanza: ambas curvas son **tangentes** en el nuevo puerto.
+>
+> ![optimizacion-con-ligaduras-niveles.png\|500](/img/user/imagenes/optimizacion-con-ligaduras-niveles.png)
 
-![optimizacion-con-ligaduras.png\|500](/img/user/imagenes/optimizacion-con-ligaduras.png)
-
-Al añadir la ligadura, el óptimo es el punto de contacto entre la costa y la curva de nivel de menor coste que la alcanza: ambas curvas son **tangentes** en el nuevo puerto.
-
-![optimizacion-con-ligaduras-niveles.png\|500](/img/user/imagenes/optimizacion-con-ligaduras-niveles.png)
-
-Para optimizar $f(x,y)$ sujeta a una restricción (ligadura) $g(x,y)=c$. También vale para $f(x,y,z)$ con $g(x,y,z)=c$.
+Para optimizar $f(x,y)$ sujeta a una restricción (ligadura) $g(x,y)=c$. El método de Lagrange también vale con más variables, pero el atajo basado únicamente en el signo del determinante completo que aparece abajo es específico de **dos variables y una ligadura**.
 
 **Pasos:**
 
@@ -309,61 +319,65 @@ Para optimizar $f(x,y)$ sujeta a una restricción (ligadura) $g(x,y)=c$. Tambié
 $$L(x,y,\lambda)=f(x,y)-\lambda\bigl(g(x,y)-c\bigr)$$
 2. **Puntos candidatos:** resolver $\nabla L=0$, es decir,
 $$\begin{cases}f_x=\lambda g_x\\ f_y=\lambda g_y\\ g(x,y)=c\end{cases}$$
-3. **Clasificar con el Hessiano orlado:**
+3. **Clasificar con el Hessiano orlado (dos variables y una ligadura):**
 $$\bar H=\begin{pmatrix}L_{xx}&L_{xy}&g_x\\ L_{yx}&L_{yy}&g_y\\ g_x&g_y&0\end{pmatrix},$$
-donde $L_{xx}=f_{xx}-\lambda g_{xx}$, $L_{xy}=f_{xy}-\lambda g_{xy}$, etc. Evaluado en cada candidato $(x_0,y_0,\lambda_0)$:
+donde $L_{xx}=f_{xx}-\lambda g_{xx}$, $L_{xy}=f_{xy}-\lambda g_{xy}$, etc. Evaluado en cada candidato regular $(x_0,y_0,\lambda_0)$, es decir, con $\nabla g(x_0,y_0)\neq(0,0)$:
    - $\det(\bar H)>0$ $\implies$ **máximo local**.
    - $\det(\bar H)<0$ $\implies$ **mínimo local**.
    - $\det(\bar H)=0$ $\implies$ el criterio no concluye.
 
+En este caso **no hace falta calcular autovalores ni estudiar menores adicionales**: basta el signo de $\det(\bar H)$, salvo cuando se anula. Con tres o más variables, el determinante completo no basta en general y hay que estudiar las segundas derivadas de $L$ restringidas al espacio tangente a la ligadura (equivalentemente, aplicar el criterio general de menores del Hessiano orlado).
+
 #### Ejemplos resueltos
 
-**Ejemplo 1: extremos sobre una circunferencia.** Hallar y clasificar los extremos de $f(x,y)=x+y$ sujetos a $x^2+y^2=1$.
+> [!example] Ejemplo 1: extremos sobre una circunferencia
+> Hallar y clasificar los extremos de $f(x,y)=x+y$ sujetos a $x^2+y^2=1$.
+>
+> 1. **Puntos candidatos.** Planteamos el lagrangiano y sus condiciones:
+>    $$L=x+y-\lambda(x^2+y^2-1),\qquad
+>    \begin{cases}
+>    1=2\lambda x,\\
+>    1=2\lambda y,\\
+>    x^2+y^2=1.
+>    \end{cases}$$
+>    Las dos primeras ecuaciones implican $\lambda\neq 0$ y $x=y$. Sustituyendo en la ligadura, $2x^2=1$. Obtenemos dos candidatos, cada uno con su multiplicador:
+>    $$P_1=\left(\frac1{\sqrt2},\frac1{\sqrt2}\right),\quad \lambda_1=\frac1{\sqrt2};
+>    \qquad
+>    P_2=\left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right),\quad \lambda_2=-\frac1{\sqrt2}.$$
+> 2. **Clasificación con el Hessiano orlado.** Como $g_x=2x$, $g_y=2y$, $L_{xx}=L_{yy}=-2\lambda$ y $L_{xy}=0$,
+>    $$\bar H(x,y,\lambda)=
+>    \begin{pmatrix}
+>    -2\lambda&0&2x\\
+>    0&-2\lambda&2y\\
+>    2x&2y&0
+>    \end{pmatrix},
+>    \qquad \det(\bar H)=8\lambda(x^2+y^2)=8\lambda,$$
+>    donde hemos usado la ligadura $x^2+y^2=1$. Por tanto:
+>    - En $(P_1,\lambda_1)$: $\det(\bar H)=4\sqrt2>0$, luego $P_1$ es un **máximo local condicionado**.
+>    - En $(P_2,\lambda_2)$: $\det(\bar H)=-4\sqrt2<0$, luego $P_2$ es un **mínimo local condicionado**.
+>
+>    Como la circunferencia es cerrada y acotada, y $f(P_1)=\sqrt2$ y $f(P_2)=-\sqrt2$, son respectivamente el máximo y el mínimo globales.
 
-1. **Puntos candidatos.** Planteamos el lagrangiano y sus condiciones:
-   $$L=x+y-\lambda(x^2+y^2-1),\qquad
-   \begin{cases}
-   1=2\lambda x,\\
-   1=2\lambda y,\\
-   x^2+y^2=1.
-   \end{cases}$$
-   Las dos primeras ecuaciones implican $\lambda\neq 0$ y $x=y$. Sustituyendo en la ligadura, $2x^2=1$. Obtenemos dos candidatos, cada uno con su multiplicador:
-   $$P_1=\left(\frac1{\sqrt2},\frac1{\sqrt2}\right),\quad \lambda_1=\frac1{\sqrt2};
-   \qquad
-   P_2=\left(-\frac1{\sqrt2},-\frac1{\sqrt2}\right),\quad \lambda_2=-\frac1{\sqrt2}.$$
-2. **Clasificación con el Hessiano orlado.** Como $g_x=2x$, $g_y=2y$, $L_{xx}=L_{yy}=-2\lambda$ y $L_{xy}=0$,
-   $$\bar H(x,y,\lambda)=
-   \begin{pmatrix}
-   -2\lambda&0&2x\\
-   0&-2\lambda&2y\\
-   2x&2y&0
-   \end{pmatrix},
-   \qquad \det(\bar H)=8\lambda(x^2+y^2)=8\lambda,$$
-   donde hemos usado la ligadura $x^2+y^2=1$. Por tanto:
-   - En $(P_1,\lambda_1)$: $\det(\bar H)=4\sqrt2>0$, luego $P_1$ es un **máximo local condicionado**.
-   - En $(P_2,\lambda_2)$: $\det(\bar H)=-4\sqrt2<0$, luego $P_2$ es un **mínimo local condicionado**.
-
-   Como la circunferencia es cerrada y acotada, y $f(P_1)=\sqrt2$ y $f(P_2)=-\sqrt2$, son respectivamente el máximo y el mínimo globales.
-
-**Ejemplo 2: mínimo con una ligadura lineal.** Hallar y clasificar los extremos de $f(x,y)=x^2+2y^2$ sujetos a $x+y=3$.
-
-1. **Puntos candidatos.** Planteamos el lagrangiano y sus condiciones:
-   $$L=x^2+2y^2-\lambda(x+y-3),\qquad
-   \begin{cases}
-   2x=\lambda,\\
-   4y=\lambda,\\
-   x+y=3.
-   \end{cases}$$
-   De $2x=4y$ obtenemos $x=2y$. La ligadura da $3y=3$, luego hay un único candidato:
-   $$P=(2,1),\qquad \lambda=4.$$
-2. **Clasificación con el Hessiano orlado.** Como $g_x=g_y=1$, $L_{xx}=2$, $L_{yy}=4$ y $L_{xy}=0$,
-   $$\bar H(P,4)=
-   \begin{pmatrix}
-   2&0&1\\
-   0&4&1\\
-   1&1&0
-   \end{pmatrix},
-   \qquad \det(\bar H)=-6<0.$$
-   Por tanto, $P=(2,1)$ es un **mínimo local condicionado**, con $f(2,1)=6$.
+> [!example] Ejemplo 2: mínimo con una ligadura lineal
+> Hallar y clasificar los extremos de $f(x,y)=x^2+2y^2$ sujetos a $x+y=3$.
+>
+> 1. **Puntos candidatos.** Planteamos el lagrangiano y sus condiciones:
+>    $$L=x^2+2y^2-\lambda(x+y-3),\qquad
+>    \begin{cases}
+>    2x=\lambda,\\
+>    4y=\lambda,\\
+>    x+y=3.
+>    \end{cases}$$
+>    De $2x=4y$ obtenemos $x=2y$. La ligadura da $3y=3$, luego hay un único candidato:
+>    $$P=(2,1),\qquad \lambda=4.$$
+> 2. **Clasificación con el Hessiano orlado.** Como $g_x=g_y=1$, $L_{xx}=2$, $L_{yy}=4$ y $L_{xy}=0$,
+>    $$\bar H(P,4)=
+>    \begin{pmatrix}
+>    2&0&1\\
+>    0&4&1\\
+>    1&1&0
+>    \end{pmatrix},
+>    \qquad \det(\bar H)=-6<0.$$
+>    Por tanto, $P=(2,1)$ es un **mínimo local condicionado**, con $f(2,1)=6$.
 
 [[01 Calculo-Naut/apuntes/calc-naut-tema03-ej\|Ejercicios]]
