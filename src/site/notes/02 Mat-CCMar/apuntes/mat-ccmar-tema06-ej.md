@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/02-mat-cc-mar/apuntes/mat-ccmar-tema06-ej/","created":"2026-11-05T11:02:03.834+01:00","updated":"2026-11-05T11:10:51.506+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/02-mat-cc-mar/apuntes/mat-ccmar-tema06-ej/","created":"2026-12-01T09:40:01.593+01:00","updated":"2026-12-01T10:17:48.772+01:00","dg-note-properties":{}}
 ---
 
 [[02 Mat-CCMar/mat-ccmar-indice\|Volver al índice]]
@@ -105,17 +105,16 @@
 > $$R\equiv\begin{cases}-6\le y\le 2\\ \frac{y^{2}}{4}-1\le x\le 2-y\end{cases}$$
 
 > [!question] Ejercicio 13
-> **Integrales dobles sobre regiones generales.** Calcula $\displaystyle\iint_{R}(x+y) \, dA$ en el recinto definido por $x^{2}+y^{2}\le 9$ y $y\ge 0$, pasando a coordenadas polares si conviene.
+> **Integrales dobles sobre regiones generales.** Calcula $\displaystyle\iint_{R}(x+y) \, dA$ en el recinto delimitado por $y=x^{2}$ e $y=x$.
 
 > [!question] Ejercicio 14
-> **Integrales dobles sobre regiones generales (coordenadas polares).** Calcula $\displaystyle\iint_{R} dA$ en el recinto definido por $x^{2}+y^{2}\le 4y$ y $y\ge 0$.
+> **Integrales dobles sobre regiones generales.** Calcula $\displaystyle\iint_{R}x \, dA$ en el recinto triangular de vértices $(0,0)$, $(1,1)$ y $(2,0)$.
 
 > [!question] Ejercicio 15
-> **Integrales dobles sobre regiones generales.** Calcula $\displaystyle\iint_{R}x^{2}y^{2} \, dA$ en el recinto definido por:
-> $$R\equiv\begin{cases}1\le xy\le 2\\ x\le y\le 4x\end{cases}$$
+> **Integrales triples sobre regiones generales.** Calcula $\displaystyle\iiint_{\Omega}z \, dV$ en el sólido $\Omega=\{(x,y,z):x\ge0,\ y\ge0,\ z\ge0,\ x+y+z\le1\}$.
 
 > [!question] Ejercicio 16
-> **Integrales dobles sobre regiones generales (coordenadas polares).** Calcula $\displaystyle\iint_{R}\sqrt{1-x^{2}-y^{2}} \, dA$ en el recinto delimitado por $x=0$, $x=1$, $y=0$, $y=\sqrt{1-x^{2}}$.
+> **Integrales dobles sobre regiones generales.** Calcula $\displaystyle\iint_{R}(x^{2}+y) \, dA$ en el recinto delimitado por $y=x^{2}$, $y=0$ y $x=1$.
 
 > [!question] Ejercicio 17
 > **Tipos I y II.** Sea $\Omega$ la región triangular con vértices en $(0,0)$, $(2,0)$ y $(2,2)$.
@@ -134,12 +133,10 @@
 > **(c)** Resuelve la integral.
 
 > [!question] Ejercicio 19
-> **Cambio de orden de integración.** Calcula $\displaystyle\iint_{R}e^{x^{2}} \, dA$ en el recinto delimitado por $x=y$, $x=1$, $y=0$, $y=1$.
+> **Cambio de orden de integración.** Calcula $\displaystyle\iint_{R}e^{x^{2}} \, dA$ en el recinto delimitado por $x=y$, $x=1$, $y=0$$.
 
 > [!question] Ejercicio 20
-> **Aplicaciones: área.** Calcula el área del recinto
-> $$R\equiv\begin{cases}x^{2}+y^{2}\le 9\\ x\le 0\\ y\ge 0\end{cases}$$
-> mediante la integral $\displaystyle\iint_{R} 1 \, dA$.
+> **Aplicaciones: área.** Calcula el área del recinto $R$ delimitado por las curvas $y=x^{2}$ e $y=\sqrt{x}$ mediante la integral $\displaystyle\iint_{R} 1 \, dA$.
 
 > [!question] Ejercicio 21
 > **Aplicaciones: área.** Calcula el área del recinto $R$ delimitado por $1\le x\le 3$ y $x^{2}\le y\le x+9$ mediante la integral $\iint_{R} 1 \, dA$.
@@ -303,24 +300,24 @@
 > $$\iint_{R}x\,dA=\frac{1}{2}\int_{-6}^{2}\left[(2-y)^{2}-\left(\frac{y^{2}}{4}-1\right)^{2}\right]dy=\frac{256}{5}.$$
 
 > [!success] Solución del Ejercicio 13
-> En polares la región es $0\le r\le 3$, $0\le\theta\le\pi$, con $dA=r\,dr\,d\theta$:
-> $$\iint_{R}(x+y)\,dA=\int_{0}^{\pi}\!\!\int_{0}^{3}r(\cos\theta+\operatorname{sen}\theta)\,r\,dr\,d\theta=\left[\frac{r^{3}}{3}\right]_{0}^{3}\int_{0}^{\pi}(\cos\theta+\operatorname{sen}\theta)\,d\theta.$$
-> El término del coseno se anula por simetría y $\int_{0}^{\pi}\operatorname{sen}\theta\,d\theta=2$, luego
-> $$\iint_{R}(x+y)\,dA=9\cdot 2=18.$$
+> Las curvas se cortan en $x=0$ y $x=1$; en ese intervalo, $x^{2}\le x$. Por tanto,
+> $$\iint_{R}(x+y)\,dA=\int_{0}^{1}\!\!\int_{x^{2}}^{x}(x+y)\,dy\,dx=\int_{0}^{1}\left[xy+\frac{y^{2}}{2}\right]_{y=x^{2}}^{y=x}dx.$$
+> Simplificando e integrando:
+> $$\iint_{R}(x+y)\,dA=\int_{0}^{1}\left(\frac{3x^{2}}{2}-x^{3}-\frac{x^{4}}{2}\right)dx=\frac{1}{2}-\frac{1}{4}-\frac{1}{10}=\frac{3}{20}.$$
 
 > [!success] Solución del Ejercicio 14
-> Completando cuadrados, $x^{2}+y^{2}\le 4y\iff x^{2}+(y-2)^{2}\le 4$: es el disco de centro $(0,2)$ y radio $2$, contenido íntegramente en el semiplano $y\ge 0$. Por tanto la condición $y\ge 0$ no recorta nada y el área es la del disco completo:
-> $$\iint_{R}dA=\pi\cdot 2^{2}=4\pi.$$
+> Describimos el triángulo como región de Tipo II: para $0\le y\le1$, la variable $x$ va desde la recta $x=y$ hasta la recta $x=2-y$. Así,
+> $$\iint_{R}x\,dA=\int_{0}^{1}\!\!\int_{y}^{2-y}x\,dx\,dy=\frac{1}{2}\int_{0}^{1}\left[(2-y)^{2}-y^{2}\right]dy=\int_{0}^{1}(2-2y)\,dy=1.$$
 
 > [!success] Solución del Ejercicio 15
-> Con el cambio $u=xy$, $v=\dfrac{y}{x}$ el recinto pasa a ser el rectángulo $1\le u\le 2$, $1\le v\le 4$. Despejando, $x=\sqrt{u/v}$, $y=\sqrt{uv}$, y el jacobiano vale
-> $$\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac{1}{2v}.$$
-> Como $x^{2}y^{2}=u^{2}$:
-> $$\iint_{R}x^{2}y^{2}\,dA=\left(\int_{1}^{2}u^{2}du\right)\left(\int_{1}^{4}\frac{dv}{2v}\right)=\frac{7}{3}\cdot\frac{\ln 4}{2}=\frac{7\ln 2}{3}.$$
+> El sólido se describe mediante $0\le x\le1$, $0\le y\le1-x$ y $0\le z\le1-x-y$. Integrando en ese orden:
+> $$\iiint_{\Omega}z\,dV=\int_{0}^{1}\!\!\int_{0}^{1-x}\!\!\int_{0}^{1-x-y}z\,dz\,dy\,dx=\frac{1}{2}\int_{0}^{1}\!\!\int_{0}^{1-x}(1-x-y)^{2}\,dy\,dx.$$
+> Por tanto,
+> $$\iiint_{\Omega}z\,dV=\frac{1}{6}\int_{0}^{1}(1-x)^{3}\,dx=\frac{1}{24}.$$
 
 > [!success] Solución del Ejercicio 16
-> El recinto es el cuarto de disco unidad del primer cuadrante: $0\le r\le 1$, $0\le\theta\le \frac{\pi}{2}$. Con $dA=r\,dr\,d\theta$:
-> $$\iint_{R}\sqrt{1-x^{2}-y^{2}}\,dA=\int_{0}^{\pi/2}\!\!\int_{0}^{1}\sqrt{1-r^{2}}\,r\,dr\,d\theta=\frac{\pi}{2}\left[-\frac{(1-r^{2})^{3/2}}{3}\right]_{0}^{1}=\frac{\pi}{2}\cdot\frac{1}{3}=\frac{\pi}{6}.$$
+> La región es de Tipo I: $0\le x\le1$ y $0\le y\le x^{2}$. Entonces
+> $$\iint_{R}(x^{2}+y)\,dA=\int_{0}^{1}\!\!\int_{0}^{x^{2}}(x^{2}+y)\,dy\,dx=\int_{0}^{1}\left[x^{2}y+\frac{y^{2}}{2}\right]_{y=0}^{y=x^{2}}dx=\int_{0}^{1}\frac{3x^{4}}{2}\,dx=\frac{3}{10}.$$
 
 > [!success] Solución del Ejercicio 17
 > **(a) Tipo I (vertical):** Para $0 \le x \le 2$, la variable $y$ va de $0$ a la recta $y=x$:
@@ -343,8 +340,8 @@
 > $$\iint_{R}e^{x^{2}}dA=\int_{0}^{1}\!\!\int_{0}^{x}e^{x^{2}}\,dy\,dx=\int_{0}^{1}x e^{x^{2}}dx=\left[\frac{e^{x^{2}}}{2}\right]_{0}^{1}=\frac{e-1}{2}.$$
 
 > [!success] Solución del Ejercicio 20
-> El recinto es el cuarto de disco de radio $3$ del segundo cuadrante. En polares, $0\le r\le 3$ y $\frac{\pi}{2}\le\theta\le\pi$:
-> $$\iint_{R}dA=\int_{\pi/2}^{\pi}\!\!\int_{0}^{3}r\,dr\,d\theta=\frac{\pi}{2}\cdot\frac{9}{2}=\frac{9\pi}{4}.$$
+> Las curvas se cortan en $(0,0)$ y $(1,1)$; entre ambos puntos, $\sqrt{x}\ge x^{2}$. Por tanto,
+> $$\iint_{R}1\,dA=\int_{0}^{1}\!\!\int_{x^{2}}^{\sqrt{x}}dy\,dx=\int_{0}^{1}(\sqrt{x}-x^{2})\,dx=\left[\frac{2x^{3/2}}{3}-\frac{x^{3}}{3}\right]_{0}^{1}=\frac{1}{3}.$$
 
 > [!success] Solución del Ejercicio 21
 > Región de Tipo I con $1\le x\le 3$ y $x^{2}\le y\le x+9$ (ambas curvas se cortan en $x=3$):
