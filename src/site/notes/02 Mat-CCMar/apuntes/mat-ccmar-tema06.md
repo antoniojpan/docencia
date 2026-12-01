@@ -1,8 +1,13 @@
 ---
-{"dg-publish":true,"permalink":"/02-mat-cc-mar/apuntes/mat-ccmar-tema06/","created":"2026-11-23T07:57:12.178+01:00","updated":"2026-11-23T09:40:39.811+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/02-mat-cc-mar/apuntes/mat-ccmar-tema06/","created":"2026-11-23T07:57:12.178+01:00","updated":"2026-12-01T08:02:41.609+01:00","dg-note-properties":{}}
 ---
 
 [[02 Mat-CCMar/mat-ccmar-indice\|Volver al índice]]
+
+- [[02 Mat-CCMar/apuntes/mat-ccmar-tema06#1. La Antiderivada e Integrales Inmediatas\|1. La Antiderivada e Integrales Inmediatas]]
+- [[02 Mat-CCMar/apuntes/mat-ccmar-tema06#2. Métodos de Integración\|2. Métodos de Integración]]
+- [[02 Mat-CCMar/apuntes/mat-ccmar-tema06#3. Integral Definida y Aplicaciones\|3. Integral Definida y Aplicaciones]]
+- [[02 Mat-CCMar/apuntes/mat-ccmar-tema06#4. Integrales Múltiples (Integrales Dobles)\|4. Integrales Múltiples (Integrales Dobles)]]
 
 # Tema 6: Cálculo Integral
 
@@ -236,9 +241,63 @@ $$\iint_R f(x, y) \, dA = \int_a^b \left[ \int_{g_1(x)}^{g_2(x)} f(x, y) \, dy \
 
 ### 4.3. Aplicaciones de la Integral Doble
 
-1. **Cálculo de Áreas Planas:** Si se toma $f(x, y) \equiv 1$, el volumen coincide numéricamente con el área del recinto:
-   $$A = \iint_R 1 \, dA$$
-2. **Cálculo de Volúmenes:** El volumen acotado entre una superficie superior $z_{\text{tapadera}} = f(x,y)$ y una inferior $z_{\text{suelo}} = g(x,y)$ viene dado por:
+1. **Cálculo de Volúmenes:** El volumen acotado entre una superficie superior $z_{\text{tapadera}} = f(x,y)$ y una inferior $z_{\text{suelo}} = g(x,y)$ viene dado por:
    $$V = \iint_R (f(x, y) - g(x, y)) \, dA$$
-3. **Masa Total con Densidad Variable $d(x, y)$:** La masa de una lámina plana con densidad de masa por unidad de área $d(x, y)$ es:
-   $$M = \iint_R d(x, y) \, dA$$
+
+> [!example] Ejemplo 1: volumen sobre un trapecio
+> Calcular el volumen del sólido situado sobre la región $\Omega$ limitada por $x=0$, $y=0$, $y=2$ y $x+y=4$, y comprendido entre $z=0$ y $z=1+x$.
+>
+> La región es el trapecio de vértices $(0,0)$, $(4,0)$, $(2,2)$ y $(0,2)$. Recorriéndola mediante franjas horizontales, para cada $y\in[0,2]$, la variable $x$ va desde $0$ hasta $4-y$:
+> $$\Omega=\{(x,y):0\le y\le 2,\quad 0\le x\le 4-y\}.$$
+>
+> ![calc-naut-tema04-region-trapecio.png\|500](/img/user/imagenes/calc-naut-tema04-region-trapecio.png)
+>
+> Por tanto,
+> $$V=\int_0^2\int_0^{4-y}(1+x)\,dx\,dy
+> =\int_0^2\left[x+\frac{x^2}{2}\right]_{x=0}^{x=4-y}dy
+> =\int_0^2\left(12-5y+\frac{y^2}{2}\right)dy.$$
+> Integrando respecto de $y$:
+> $$V=\left[12y-\frac{5y^2}{2}+\frac{y^3}{6}\right]_0^2
+> =24-10+\frac{4}{3}=\boxed{\frac{46}{3}}.$$
+
+
+2. **Cálculo de Áreas Planas:** Si se toma $f(x, y) \equiv 1$, el volumen coincide numéricamente con el área del recinto:
+   $$A = \iint_R 1 \, dA$$
+
+> [!example] Ejemplo 2: área entre una recta y una parábola
+> Calcular el área de la región $\Omega$ encerrada entre la parábola $y=x^2$ y la recta $y=x+2$.
+>
+> Primero se determinan los puntos de corte:
+> $$x^2=x+2\quad\Longleftrightarrow\quad x^2-x-2=0
+> \quad\Longleftrightarrow\quad x=-1\ \text{o}\ x=2.$$
+> Entre estos valores, la recta está por encima de la parábola. Así, la región se describe como una región de tipo I:
+> $$\Omega=\{(x,y):-1\le x\le 2,\quad x^2\le y\le x+2\}.$$
+>
+> ![calc-naut-tema04-region-parabola-recta.png\|500](/img/user/imagenes/calc-naut-tema04-region-parabola-recta.png)
+>
+> Su área es
+> $$A=\int_{-1}^{2}\int_{x^2}^{x+2}1\,dy\,dx
+> =\int_{-1}^{2}(x+2-x^2)\,dx
+> =\left[\frac{x^2}{2}+2x-\frac{x^3}{3}\right]_{-1}^{2}
+> =\boxed{\frac{9}{2}}.$$
+
+3. **Masa Total con Densidad Variable $d(x, y)$:** La masa de una lámina plana con densidad de masa por unidad de área $d(x, y)$ es:  
+    $$M = \iint_R d(x, y) \, dA$$
+
+> [!example] Ejemplo 3: masa de una lámina con un dominio que hay que dividir
+> Una lámina ocupa la región en forma de L
+> $$\Omega=\bigl([0,2]\times[0,1]\bigr)\cup\bigl([0,1]\times[1,3]\bigr),$$
+> y su densidad superficial es $\sigma(x,y)=x+y$. Calcular su masa.
+>
+> ![calc-naut-tema04-region-l.png\|500](/img/user/imagenes/calc-naut-tema04-region-l.png)
+>
+> Una sola integral iterada no basta para recorrer la región mediante franjas horizontales: para $0\le y\le 1$, $x$ llega hasta $2$, mientras que para $1\le y\le 3$, $x$ solo llega hasta $1$. Por ello, se divide la región en dos rectángulos:
+> $$M=\int_0^1\int_0^2(x+y)\,dx\,dy
+> +\int_1^3\int_0^1(x+y)\,dx\,dy.$$
+> Calculamos cada sumando:
+> $$\int_0^1\int_0^2(x+y)\,dx\,dy
+> =\int_0^1(2+2y)\,dy=3,$$
+> $$\int_1^3\int_0^1(x+y)\,dx\,dy
+> =\int_1^3\left(\frac12+y\right)dy=5.$$
+> Por tanto, la masa total es
+> $$M=3+5=\boxed{8}.$$
