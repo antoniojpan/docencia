@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/02-mat-cc-mar/apuntes/mat-ccmar-tema06/","created":"2026-11-23T07:57:12.178+01:00","updated":"2026-12-01T08:02:41.609+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/02-mat-cc-mar/apuntes/mat-ccmar-tema06/","created":"2026-12-02T07:45:52.563+01:00","updated":"2026-12-02T08:05:03.954+01:00","dg-note-properties":{}}
 ---
 
 [[02 Mat-CCMar/mat-ccmar-indice\|Volver al índice]]
@@ -8,6 +8,7 @@
 - [[02 Mat-CCMar/apuntes/mat-ccmar-tema06#2. Métodos de Integración\|2. Métodos de Integración]]
 - [[02 Mat-CCMar/apuntes/mat-ccmar-tema06#3. Integral Definida y Aplicaciones\|3. Integral Definida y Aplicaciones]]
 - [[02 Mat-CCMar/apuntes/mat-ccmar-tema06#4. Integrales Múltiples (Integrales Dobles)\|4. Integrales Múltiples (Integrales Dobles)]]
+- [[02 Mat-CCMar/apuntes/mat-ccmar-tema06#5. Integrales Triples\|5. Integrales Triples]]
 
 # Tema 6: Cálculo Integral
 
@@ -301,3 +302,122 @@ $$\iint_R f(x, y) \, dA = \int_a^b \left[ \int_{g_1(x)}^{g_2(x)} f(x, y) \, dy \
 > =\int_1^3\left(\frac12+y\right)dy=5.$$
 > Por tanto, la masa total es
 > $$M=3+5=\boxed{8}.$$
+
+---
+
+## 5. Integrales Triples
+
+### 5.1. Idea e Interpretación
+
+Una **integral triple** extiende la integración a funciones de tres variables $f(x,y,z)$ definidas sobre un sólido $\Omega\subset\mathbb{R}^3$:
+
+$$\iiint_{\Omega} f(x,y,z)\,dV.$$
+
+La idea es la misma que en las integrales simples y dobles: dividir, aproximar y sumar. 
+Hay dos interpretaciones especialmente importantes:
+
+1. **Volumen de un sólido.** Si integramos la función constante $1$, sumamos los volúmenes de todas las cajitas:
+   $$V(\Omega)=\iiint_{\Omega}1\,dV.$$
+2. **Masa de un sólido con densidad variable.** Si $\rho(x,y,z)$ es la densidad de masa por unidad de volumen, una cajita de volumen $dV$ contiene aproximadamente una masa $\rho(x,y,z)\,dV$. Por tanto,
+   $$M=\iiint_{\Omega}\rho(x,y,z)\,dV.$$
+
+La integral triple de una función arbitraria **no tiene por qué representar un volumen**: su interpretación depende de las unidades del integrando.
+
+### 5.2. Teorema de Fubini en Cajas Rectangulares
+
+Si $\Omega=[a,b]\times[c,d]\times[e,f]$ es una caja rectangular y $f$ es continua, la integral triple puede calcularse mediante **tres integrales reiteradas**:
+
+$$\iiint_{\Omega}f(x,y,z)\,dV
+=\int_a^b\left[\int_c^d\left(\int_e^f f(x,y,z)\,dz\right)dy\right]dx
+=\int_a^b\int_c^d\int_e^f f(x,y,z)\,dz\,dy\,dx.$$
+
+También se puede integrar en cualquiera de los otros cinco órdenes. Al calcular una integral interior, las demás variables se tratan como **constantes**. Se empieza por la integral más interior y se termina por la más exterior.
+
+> [!example] Ejemplo 5.1: integral triple sobre una caja rectangular
+> Calcula $\displaystyle I=\iiint_{\Omega}(x+2z)\,dV$, donde
+> $$\Omega=[0,1]\times[0,2]\times[0,1].$$
+>
+> **Solución:**
+> Elegimos el orden $dz\,dy\,dx$. Todos los límites son constantes:
+> $$I=\int_0^1\int_0^2\int_0^1(x+2z)\,dz\,dy\,dx.$$
+>
+> **1. Integramos respecto de $z$**, considerando $x$ constante:
+> $$\int_0^1(x+2z)\,dz=\left[xz+z^2\right]_{z=0}^{z=1}=x+1.$$
+>
+> **2. Integramos respecto de $y$**, considerando $x$ constante:
+> $$\int_0^2(x+1)\,dy=\left[(x+1)y\right]_{y=0}^{y=2}=2x+2.$$
+>
+> **3. Integramos respecto de $x$:**
+> $$I=\int_0^1(2x+2)\,dx=\left[x^2+2x\right]_0^1=\boxed{3}.$$
+
+En una caja rectangular, si el integrando es un producto de la forma $f(x,y,z)=F(x)G(y)H(z)$, la integral se puede separar:
+
+$$\iiint_{\Omega}F(x)G(y)H(z)\,dV
+=\left(\int_a^bF(x)\,dx\right)
+\left(\int_c^dG(y)\,dy\right)
+\left(\int_e^fH(z)\,dz\right).$$
+
+### 5.3. Integrales Triples sobre Regiones Generales
+
+Si el sólido no es una caja, algunos límites de integración serán funciones. Un caso frecuente es un sólido comprendido entre dos superficies:
+
+$$\Omega=\{(x,y,z):(x,y)\in R,\quad u_1(x,y)\le z\le u_2(x,y)\},$$
+
+donde $R$ es la **proyección del sólido sobre el plano $XY$**. Entonces
+
+$$\iiint_{\Omega}f(x,y,z)\,dV
+=\iint_R\left[\int_{u_1(x,y)}^{u_2(x,y)}f(x,y,z)\,dz\right]dA.$$
+
+Primero se integra verticalmente, desde el **suelo** $z=u_1(x,y)$ hasta el **techo** $z=u_2(x,y)$; después queda una integral doble sobre $R$.
+
+Si $R=\{(x,y):a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$, el planteamiento completo es
+
+$$\int_a^b\int_{g_1(x)}^{g_2(x)}\int_{u_1(x,y)}^{u_2(x,y)}
+f(x,y,z)\,dz\,dy\,dx.$$
+
+
+> [!example] Ejemplo 5.2: una altura variable
+> Calcula $\displaystyle\iiint_{\Omega}(x+z)\,dV$, donde
+> $$\Omega=\{(x,y,z):0\le x\le1,\quad0\le y\le2,\quad0\le z\le x\}.$$
+>
+> **Solución:**
+> Para cada $(x,y)$, la variable $z$ recorre el segmento vertical desde el suelo $z=0$ hasta el techo $z=x$. Su proyección sobre el plano $XY$ es el rectángulo $[0,1]\times[0,2]$. Por tanto,
+> $$\iiint_{\Omega}(x+z)\,dV
+> =\int_0^1\int_0^2\int_0^x(x+z)\,dz\,dy\,dx.$$
+>
+> Integramos primero respecto de $z$:
+> $$\int_0^x(x+z)\,dz
+> =\left[xz+\frac{z^2}{2}\right]_{z=0}^{z=x}
+> =x^2+\frac{x^2}{2}=\frac{3x^2}{2}.$$
+>
+> Después integramos respecto de $y$:
+> $$\int_0^2\frac{3x^2}{2}\,dy=3x^2.$$
+>
+> Finalmente,
+> $$\iiint_{\Omega}(x+z)\,dV
+> =\int_0^1 3x^2\,dx=\left[x^3\right]_0^1=\boxed{1}.$$
+
+### 5.4. Aplicación: Masa de un Sólido
+
+Si un sólido $\Omega$ tiene densidad volumétrica $\rho(x,y,z)$, su masa se obtiene integrando la densidad. Si las longitudes se miden en metros y la densidad en $\mathrm{kg/m^3}$, entonces $dV$ se mide en $\mathrm{m^3}$ y la masa resultante en $\mathrm{kg}$.
+
+Cuando la densidad es constante, $\rho(x,y,z)=\rho_0$, basta multiplicar:
+
+$$M=\rho_0\iiint_{\Omega}1\,dV=\rho_0V(\Omega).$$
+
+> [!example] Ejemplo 5.4: masa con densidad variable
+> Un sólido ocupa la caja $\Omega=[0,1]\times[0,2]\times[0,2]$, con las dimensiones medidas en metros. Su densidad es $\rho(x,y,z)=2+z\ \mathrm{kg/m^3}$. Calcula su masa.
+>
+> **Solución:**
+> La densidad cambia únicamente con la altura $z$, de modo que no basta multiplicar una sola densidad por el volumen. Planteamos:
+> $$M=\int_0^1\int_0^2\int_0^2(2+z)\,dz\,dy\,dx.$$
+>
+> Integramos primero respecto de $z$:
+> $$\int_0^2(2+z)\,dz=\left[2z+\frac{z^2}{2}\right]_0^2=4+2=6.$$
+>
+> Las otras dos integrales solo multiplican por las longitudes de los intervalos:
+> $$M=\int_0^1\int_0^2 6\,dy\,dx
+> =\int_0^1 12\,dx=\boxed{12\ \mathrm{kg}}.$$
+>
+> **Comprobación:** el volumen es $1\cdot2\cdot2=4\ \mathrm{m^3}$. Como la densidad crece linealmente de $2$ a $4\ \mathrm{kg/m^3}$, su valor medio es $3\ \mathrm{kg/m^3}$; por tanto, $M=3\cdot4=12\ \mathrm{kg}$.
+
