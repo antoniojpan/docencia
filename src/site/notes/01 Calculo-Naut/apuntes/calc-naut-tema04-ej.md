@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04-ej/","created":"2026-11-23T11:36:33.500+01:00","updated":"2026-11-23T11:36:23.637+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04-ej/","created":"2026-12-14T10:01:00.861+01:00","updated":"2026-12-14T10:04:57.383+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|Volver al índice]]
@@ -55,18 +55,22 @@
 > **(d)** $y=\sin x$, $y=\cos x$, $x\in[0,\pi/4]$.
 
 > [!question] Ejercicio 7
-> Determina las coordenadas del centro de gravedad de la placa
+> Calcula la masa y las coordenadas del centro de gravedad de la placa
 > $$B=\{(x,y)\in\mathbb{R}^{2}:1\leq x\leq2,\ 1\leq y\leq3\}$$
 > cuya densidad viene dada por la función $\sigma(x,y)=xy$.
 
 > [!question] Ejercicio 8
-> Una placa metálica viene representada por el conjunto del plano
-> $$P=\{(x,y)\in\mathbb{R}^{2}:|y|\leq1\}$$
-> y su densidad es $\sigma(x,y)=y^{2}$. Calcula el centro de gravedad y los momentos de inercia con respecto a los ejes.
-
-## 2. Integrales triples
+> Una lámina ocupa la región triangular
+> $$T=\{(x,y)\in\mathbb{R}^{2}:0\leq x\leq1,\ 0\leq y\leq1-x\}$$
+> y su densidad superficial es $\sigma(x,y)=1+x+y$. Calcula su masa.
 
 > [!question] Ejercicio 9
+> Una lámina ocupa la región
+> $$\Omega=\{(x,y)\in\mathbb{R}^{2}:0\leq x\leq1,\ x^{2}\leq y\leq x\}$$
+> y su densidad superficial es $\sigma(x,y)=x+y$. Calcula su masa y su centro de gravedad.
+
+
+> [!question] Ejercicio 10
 > Calcula las siguientes integrales en los recintos que se indican:
 >
 > **(a)** $\displaystyle\iiint_{\Omega}(x^{2}+y^{2}+z^{2})\,dx\,dy\,dz$, donde $\Omega=[0,1]\times[0,1]\times[0,1]$.
@@ -79,12 +83,12 @@
 >
 > **(e)** $\displaystyle\iiint_{\Omega}z e^{x+y}\,dx\,dy\,dz$, donde $\Omega=[0,1]\times[0,1]\times[0,1]$.
 
-> [!question] Ejercicio 10
+> [!question] Ejercicio 11
 > Calcula la integral $\iiint_{\Omega}x^{2}\cos x\,dx\,dy\,dz$, donde $\Omega$ es la región limitada por los planos
 > $$z=0,\qquad z=\pi,\qquad y=0,\qquad x=0,\qquad x+y=1.$$
 > Dibuja la región de integración.
 
-> [!question] Ejercicio 11
+> [!question] Ejercicio 12
 > Calcula los siguientes volúmenes:
 >
 > **(a)** Volumen de la región limitada por $x^{2}+y^{2}\leq4$ y $x^{2}+y^{2}+z^{2}\leq16$.
@@ -95,22 +99,21 @@
 >
 > **(d)** Volumen de la región limitada por $x^{2}+y^{2}+z^{2}<2$, $x^{2}+y^{2}\leq z$ y $z<6/5$.
 
-## 3. Cambios de variable
 
-> [!question] Ejercicio 12
+> [!question] Ejercicio 13
 > Calcula, usando coordenadas polares, la integral de la función $f(x,y)=\sqrt{x^{2}+y^{2}}$ sobre la región
 > $$\Omega=\{(x,y)\in\mathbb{R}^{2}:x^{2}+y^{2}\leq1\}.$$
 
-> [!question] Ejercicio 13
+> [!question] Ejercicio 14
 > Evalúa, usando coordenadas polares, la integral doble
 > $$\iint_{\Omega}(x^{2}+y^{2})\,dx\,dy,$$
 > donde $\Omega$ es la mitad superior del disco de radio $2$, definida por $x^{2}+y^{2}\leq4$ e $y\geq0$.
 
-> [!question] Ejercicio 14
+> [!question] Ejercicio 15
 > Calcula, usando coordenadas polares, la integral de la función exponencial sobre la región anular comprendida entre los círculos de radios $1$ y $3$:
 > $$\iint_{\Omega}e^{-(x^{2}+y^{2})}\,dx\,dy,\qquad \Omega=\{(x,y)\in\mathbb{R}^{2}:1\leq x^{2}+y^{2}\leq9\}.$$
 
-> [!question] Ejercicio 15
+> [!question] Ejercicio 16
 > Calcula las siguientes integrales usando coordenadas cilíndricas $(r,\theta,z)$, definidas por $x=r\cos\theta$, $y=r\sin\theta$:
 >
 > **(a)** $\displaystyle\iiint_{\Omega}(x^{2}+y^{2})\,dV$, donde $\Omega=\{(x,y,z)\in\mathbb{R}^{3}:x^{2}+y^{2}\leq4,\ 0\leq z\leq3\}$.
@@ -119,7 +122,7 @@
 >
 > **(c)** $\displaystyle\iiint_{\Omega}e^{x^{2}+y^{2}}\,dV$, donde $\Omega$ es el sólido limitado por el cono $z=\sqrt{x^{2}+y^{2}}$ y el plano $z=2$.
 
-> [!question] Ejercicio 16
+> [!question] Ejercicio 17
 > Determina, mediante coordenadas cilíndricas, los volúmenes de los siguientes sólidos:
 >
 > **(a)** El sólido limitado por el paraboloide $z=x^{2}+y^{2}$ y el plano $z=4$.
@@ -128,7 +131,7 @@
 >
 > **(c)** El sólido interior al cilindro $x^{2}+y^{2}\leq2x$ y comprendido entre $z=0$ y $z=\sqrt{x^{2}+y^{2}}$.
 
-> [!question] Ejercicio 17
+> [!question] Ejercicio 18
 > Calcula las siguientes integrales usando coordenadas esféricas $(\rho,\theta,\phi)$, definidas por $x=\rho\sin\phi\cos\theta$, $y=\rho\sin\phi\sin\theta$, $z=\rho\cos\phi$:
 >
 > **(a)** $\displaystyle\iiint_{\Omega}(x^{2}+y^{2}+z^{2})\,dV$, donde $\Omega=\{(x,y,z)\in\mathbb{R}^{3}:x^{2}+y^{2}+z^{2}\leq4\}$.
@@ -137,7 +140,7 @@
 >
 > **(c)** $\displaystyle\iiint_{\Omega}\frac{1}{\sqrt{x^{2}+y^{2}+z^{2}}}\,dV$, donde $\Omega=\{(x,y,z)\in\mathbb{R}^{3}:1\leq x^{2}+y^{2}+z^{2}\leq4\}$.
 
-> [!question] Ejercicio 18
+> [!question] Ejercicio 19
 > Resuelve los siguientes problemas mediante coordenadas esféricas:
 >
 > **(a)** Calcula el volumen de la región interior a la esfera $x^{2}+y^{2}+z^{2}\leq16$ y situada sobre el cono $z=\sqrt{x^{2}+y^{2}}$.
@@ -195,12 +198,15 @@
 > **(d)** $m=\rho(\sqrt{2}-1)$, $(\bar x,\bar y)=\displaystyle\left(\frac{\frac{\pi\sqrt{2}}{4}-1}{\sqrt{2}-1},\frac{\sqrt{2}+1}{4}\right)$.
 
 > [!success] Solución del Ejercicio 7
-> $(\bar x,\bar y)=\displaystyle\left(\frac{14}{9},\frac{13}{6}\right)$.
+> $M=6$ y $(\bar x,\bar y)=\displaystyle\left(\frac{14}{9},\frac{13}{6}\right)$.
 
 > [!success] Solución del Ejercicio 8
-> Con el recinto tal como está definido, la masa es infinita; el centro de gravedad no está definido y los momentos de inercia respecto de ambos ejes son infinitos.
+> $M=\displaystyle\frac{5}{6}$.
 
 > [!success] Solución del Ejercicio 9
+> $M=\displaystyle\frac{3}{20}$ y $(\bar x,\bar y)=\displaystyle\left(\frac{11}{18},\frac{65}{126}\right)$.
+
+> [!success] Solución del Ejercicio 10
 > **(a)** $1$
 >
 > **(b)** $\displaystyle\frac14$
@@ -211,10 +217,10 @@
 >
 > **(e)** $\displaystyle\frac{(e-1)^{2}}{2}$
 
-> [!success] Solución del Ejercicio 10
+> [!success] Solución del Ejercicio 11
 > $\pi\left(4\sin1+5\cos1-6\right)$
 
-> [!success] Solución del Ejercicio 11
+> [!success] Solución del Ejercicio 12
 > **(a)** $\displaystyle V=\frac{32\pi}{3}(8-3\sqrt{3})$
 >
 > **(b)** $\displaystyle V=\frac{2\pi}{3}$
@@ -223,37 +229,37 @@
 >
 > **(d)** $\displaystyle V=\frac{493\pi}{750}$
 
-> [!success] Solución del Ejercicio 12
+> [!success] Solución del Ejercicio 13
 > $\displaystyle\frac{2\pi}{3}$
 
-> [!success] Solución del Ejercicio 13
+> [!success] Solución del Ejercicio 14
 > $4\pi$
 
-> [!success] Solución del Ejercicio 14
+> [!success] Solución del Ejercicio 15
 > $\pi\left(e^{-1}-e^{-9}\right)$
 
-> [!success] Solución del Ejercicio 15
+> [!success] Solución del Ejercicio 16
 > **(a)** $24\pi$
 >
 > **(b)** $\displaystyle\frac{8\pi}{105}$
 >
 > **(c)** $\displaystyle\pi\left(\frac{\sqrt{\pi}}{2}\operatorname{erfi}(2)-2\right)$
 
-> [!success] Solución del Ejercicio 16
+> [!success] Solución del Ejercicio 17
 > **(a)** $V=8\pi$
 >
 > **(b)** $\displaystyle V=\frac{5\pi}{6}$
 >
 > **(c)** $\displaystyle V=\frac{32}{9}$
 
-> [!success] Solución del Ejercicio 17
+> [!success] Solución del Ejercicio 18
 > **(a)** $\displaystyle\frac{128\pi}{5}$
 >
 > **(b)** $\displaystyle\frac{\pi}{4}$
 >
 > **(c)** $6\pi$
 
-> [!success] Solución del Ejercicio 18
+> [!success] Solución del Ejercicio 19
 > **(a)** $\displaystyle V=\frac{64\pi}{3}(2-\sqrt{2})$
 >
 > **(b)** $\displaystyle V=\frac{2\pi}{3}$

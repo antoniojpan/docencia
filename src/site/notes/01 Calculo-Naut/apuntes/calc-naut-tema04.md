@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-01T07:48:01.517+01:00","updated":"2026-12-01T07:47:56.001+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-01T07:48:01.517+01:00","updated":"2026-12-14T09:52:15.238+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|volver al índice]]
@@ -35,7 +35,7 @@ Dada una lámina $\Omega$ con función de densidad superficial $\sigma(x,y)$:
 - **Centro de Gravedad $(\bar{x}, \bar{y})$:**
     - $\bar{x} = \frac{M_y}{M}$
     - $\bar{y} = \frac{M_x}{M}$
-    siendo 
+    siendo $M_x,M_y$ el primer momento de área con respecto a $x$ e $y$ respectivamente:
     - $M_x = \iint_{\Omega} y \cdot \sigma(x,y) \, dA$
     - $M_y = \iint_{\Omega} x \cdot \sigma(x,y) \, dA$
     Nota: Si la densidad es constante, el centro de gravedad se llama centroide.
