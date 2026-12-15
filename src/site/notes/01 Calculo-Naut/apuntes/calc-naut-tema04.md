@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-01T07:48:01.517+01:00","updated":"2026-12-14T15:50:51.009+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-15T11:29:57.451+01:00","updated":"2026-12-15T11:29:50.334+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|volver al índice]]
@@ -134,6 +134,23 @@ En los ejemplos siguientes los dominios presentan una dificultad creciente. Ante
 
 ## 2. Integrales Triples
 
+Una **integral triple** extiende la integración a funciones de tres variables $f(x,y,z)$ definidas sobre un sólido $\Omega\subset\mathbb{R}^3$:
+
+$$\iiint_{\Omega} f(x,y,z)\,dV.$$
+
+La idea es la misma que en las integrales simples y dobles: dividir, aproximar y sumar. Hay dos interpretaciones especialmente importantes:
+
+1. **Volumen de un sólido.** Si integramos la función constante $1$, sumamos los volúmenes de todas las cajitas:
+   $$V(\Omega)=\iiint_{\Omega}1\,dV.$$
+2. **Masa de un sólido con densidad variable.** Si $\rho(x,y,z)$ es la densidad de masa por unidad de volumen, una cajita de volumen $dV$ contiene aproximadamente una masa $\rho(x,y,z)\,dV$. Por tanto,
+   $$M=\iiint_{\Omega}\rho(x,y,z)\,dV.$$
+
+La integral triple de una función arbitraria **no tiene por qué representar un volumen**: su interpretación depende de las unidades del integrando.
+
+Si la función que integramos es la **divergencia de un campo vectorial**, la integral triple tiene un significado físico concreto: mide el **flujo neto que atraviesa la frontera de la región**, contando como positivo el flujo saliente y como negativo el entrante.
+
+![integral-divergencia-flujo.png\|600](/img/user/imagenes/integral-divergencia-flujo.png)
+
 Se calculan de forma análoga a las dobles, usando el Teorema de Fubini.
 
 - Sobre Cajas Rectangulares: Si $\Omega = [a,b] \times [c,d] \times [e,f]$:
@@ -210,7 +227,29 @@ Se calculan de forma análoga a las dobles, usando el Teorema de Fubini.
 Dada una región sólida $W$ con función de densidad volumétrica $\rho(x,y,z)$:
 
 - **Masa:** $M = \iiint_W \rho(x,y,z) \, dV$
-    
+
+> [!example] Ejemplo: volumen de un sólido entre dos superficies (tipo examen)
+> Calcula el volumen del sólido limitado por las superficies
+> $$z=1+y^2,\qquad z=3-y^2,\qquad x=0,\qquad y=0,\qquad x+y=2.$$
+>
+> ![calc-naut-tema04-volumen-paraboloides-planos.png\|700](/img/user/imagenes/calc-naut-tema04-volumen-paraboloides-planos.png)
+>
+> **1. Delimitamos el sólido.** Las dos superficies parabólicas se cortan cuando
+> $$1+y^2=3-y^2\quad\Longleftrightarrow\quad y=\pm1.$$
+> Como el sólido queda limitado por $y=0$, aquí tomamos $0\leq y\leq1$. En esa franja, la superficie superior es $z=3-y^2$ y la inferior, $z=1+y^2$. Los planos $x=0$ y $x+y=2$ delimitan la variable $x$, por lo que la proyección sobre el plano $XY$ es
+> $$R=\{(x,y):0\leq y\leq1,\quad 0\leq x\leq2-y\}.$$
+>
+> **2. Planteamos la integral triple.** El volumen se obtiene integrando la función constante $1$:
+> $$V=\iiint_W1\,dV
+> =\int_{0}^{1}\int_{0}^{2-y}\int_{1+y^2}^{3-y^2}dz\,dx\,dy.$$
+>
+> **3. Integramos respecto de $z$ y de $x$:**
+> $$V=\int_{0}^{1}\int_{0}^{2-y}(2-2y^2)\,dx\,dy
+> =\int_{0}^{1}(2-y)(2-2y^2)\,dy.$$
+> Desarrollamos el integrando y calculamos la primitiva:
+> $$V=\int_{0}^{1}(4-2y-4y^2+2y^3)\,dy
+> =\left[4y-y^2-\frac{4y^3}{3}+\frac{y^4}{2}\right]_0^1
+> =\boxed{\frac{13}{6}}.$$
 
 ## 3. Cambio de Variables
 ### Jacobiano

@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/02-mat-cc-mar/apuntes/mat-ccmar-tema06/","created":"2026-12-02T07:45:52.563+01:00","updated":"2026-12-02T08:05:03.954+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/02-mat-cc-mar/apuntes/mat-ccmar-tema06/","created":"2026-12-15T11:05:35.423+01:00","updated":"2026-12-15T11:01:56.753+01:00","dg-note-properties":{}}
 ---
 
 [[02 Mat-CCMar/mat-ccmar-indice\|Volver al índice]]
@@ -322,6 +322,10 @@ Hay dos interpretaciones especialmente importantes:
    $$M=\iiint_{\Omega}\rho(x,y,z)\,dV.$$
 
 La integral triple de una función arbitraria **no tiene por qué representar un volumen**: su interpretación depende de las unidades del integrando.
+
+Si la función que integramos es la **divergencia de un campo vectorial**, la integral triple tiene un significado físico concreto: mide el **flujo neto que atraviesa la frontera de la región**, contando como positivo el flujo saliente y como negativo el entrante.
+
+![integral-divergencia-flujo.png\|600](/img/user/imagenes/integral-divergencia-flujo.png)
 
 ### 5.2. Teorema de Fubini en Cajas Rectangulares
 
