@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04-ej/","created":"2026-12-14T10:01:00.861+01:00","updated":"2026-12-14T10:04:57.383+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04-ej/","created":"2026-12-15T07:59:08.317+01:00","updated":"2026-12-15T07:59:06.233+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|Volver al índice]]
@@ -101,19 +101,40 @@
 
 
 > [!question] Ejercicio 13
+> Calcula el volumen encerrado entre las superficies
+> $$z=3x^{2},\qquad z=4-x^{2},\qquad x+y=2,\qquad y=0.$$
+> Como ayuda, se representan el sólido y su proyección sobre el plano $xy$:
+> ![calc-naut-tema04-ej-examen-01.png\|700](/img/user/imagenes/calc-naut-tema04-ej-examen-01.png)
+
+> [!question] Ejercicio 14
+> Calcula el volumen encerrado entre las superficies $z=0$, $z=\cos x$, $x+y=2$ e $y=0$, considerando únicamente la semionda positiva del coseno situada sobre el origen.
+>
+> ![calc-naut-tema04-ej-examen-02.png\|700](/img/user/imagenes/calc-naut-tema04-ej-examen-02.png)
+
+> [!question] Ejercicio 15
+> Calcula el volumen encerrado entre las superficies $z=x^{2}+4y^{2}$ y $z=3y^{2}+1$, con $x\geq0$. Halla primero la ecuación de la circunferencia obtenida al proyectar sobre el plano $xy$ la intersección de ambas superficies.
+>
+> ![calc-naut-tema04-ej-examen-03.png\|700](/img/user/imagenes/calc-naut-tema04-ej-examen-03.png)
+
+> [!question] Ejercicio 16
+> Calcula el volumen encerrado entre las superficies $z=0$ y $z=\cos\sqrt{x^{2}+y^{2}}$, alrededor del eje $z$, considerando la primera semionda positiva del coseno.
+>
+> ![calc-naut-tema04-ej-examen-04.png\|700](/img/user/imagenes/calc-naut-tema04-ej-examen-04.png)
+
+> [!question] Ejercicio 17
 > Calcula, usando coordenadas polares, la integral de la función $f(x,y)=\sqrt{x^{2}+y^{2}}$ sobre la región
 > $$\Omega=\{(x,y)\in\mathbb{R}^{2}:x^{2}+y^{2}\leq1\}.$$
 
-> [!question] Ejercicio 14
+> [!question] Ejercicio 18
 > Evalúa, usando coordenadas polares, la integral doble
 > $$\iint_{\Omega}(x^{2}+y^{2})\,dx\,dy,$$
 > donde $\Omega$ es la mitad superior del disco de radio $2$, definida por $x^{2}+y^{2}\leq4$ e $y\geq0$.
 
-> [!question] Ejercicio 15
+> [!question] Ejercicio 19
 > Calcula, usando coordenadas polares, la integral de la función exponencial sobre la región anular comprendida entre los círculos de radios $1$ y $3$:
 > $$\iint_{\Omega}e^{-(x^{2}+y^{2})}\,dx\,dy,\qquad \Omega=\{(x,y)\in\mathbb{R}^{2}:1\leq x^{2}+y^{2}\leq9\}.$$
 
-> [!question] Ejercicio 16
+> [!question] Ejercicio 20
 > Calcula las siguientes integrales usando coordenadas cilíndricas $(r,\theta,z)$, definidas por $x=r\cos\theta$, $y=r\sin\theta$:
 >
 > **(a)** $\displaystyle\iiint_{\Omega}(x^{2}+y^{2})\,dV$, donde $\Omega=\{(x,y,z)\in\mathbb{R}^{3}:x^{2}+y^{2}\leq4,\ 0\leq z\leq3\}$.
@@ -122,7 +143,7 @@
 >
 > **(c)** $\displaystyle\iiint_{\Omega}e^{x^{2}+y^{2}}\,dV$, donde $\Omega$ es el sólido limitado por el cono $z=\sqrt{x^{2}+y^{2}}$ y el plano $z=2$.
 
-> [!question] Ejercicio 17
+> [!question] Ejercicio 21
 > Determina, mediante coordenadas cilíndricas, los volúmenes de los siguientes sólidos:
 >
 > **(a)** El sólido limitado por el paraboloide $z=x^{2}+y^{2}$ y el plano $z=4$.
@@ -131,7 +152,7 @@
 >
 > **(c)** El sólido interior al cilindro $x^{2}+y^{2}\leq2x$ y comprendido entre $z=0$ y $z=\sqrt{x^{2}+y^{2}}$.
 
-> [!question] Ejercicio 18
+> [!question] Ejercicio 22
 > Calcula las siguientes integrales usando coordenadas esféricas $(\rho,\theta,\phi)$, definidas por $x=\rho\sin\phi\cos\theta$, $y=\rho\sin\phi\sin\theta$, $z=\rho\cos\phi$:
 >
 > **(a)** $\displaystyle\iiint_{\Omega}(x^{2}+y^{2}+z^{2})\,dV$, donde $\Omega=\{(x,y,z)\in\mathbb{R}^{3}:x^{2}+y^{2}+z^{2}\leq4\}$.
@@ -140,7 +161,7 @@
 >
 > **(c)** $\displaystyle\iiint_{\Omega}\frac{1}{\sqrt{x^{2}+y^{2}+z^{2}}}\,dV$, donde $\Omega=\{(x,y,z)\in\mathbb{R}^{3}:1\leq x^{2}+y^{2}+z^{2}\leq4\}$.
 
-> [!question] Ejercicio 19
+> [!question] Ejercicio 23
 > Resuelve los siguientes problemas mediante coordenadas esféricas:
 >
 > **(a)** Calcula el volumen de la región interior a la esfera $x^{2}+y^{2}+z^{2}\leq16$ y situada sobre el cono $z=\sqrt{x^{2}+y^{2}}$.
@@ -230,36 +251,54 @@
 > **(d)** $\displaystyle V=\frac{493\pi}{750}$
 
 > [!success] Solución del Ejercicio 13
-> $\displaystyle\frac{2\pi}{3}$
+> Las superficies $z=3x^{2}$ y $z=4-x^{2}$ se cortan cuando $x=\pm1$. Por tanto,
+> $$V=\int_{-1}^{1}\int_{0}^{2-x}\int_{3x^{2}}^{4-x^{2}}dz\,dy\,dx=\frac{32}{3}.$$
 
 > [!success] Solución del Ejercicio 14
-> $4\pi$
+> La semionda indicada corresponde a $-\pi/2\leq x\leq\pi/2$, de modo que
+> $$V=\int_{-\pi/2}^{\pi/2}\int_{0}^{2-x}\int_{0}^{\cos x}dz\,dy\,dx
+> =\int_{-\pi/2}^{\pi/2}(2-x)\cos x\,dx=4.$$
 
 > [!success] Solución del Ejercicio 15
-> $\pi\left(e^{-1}-e^{-9}\right)$
+> Al igualar ambas superficies se obtiene $x^{2}+y^{2}=1$. Usando coordenadas polares en el semicírculo $x\geq0$:
+> $$V=\int_{-\pi/2}^{\pi/2}\int_{0}^{1}(1-r^{2})r\,dr\,d\theta=\frac{\pi}{4}.$$
 
 > [!success] Solución del Ejercicio 16
+> En coordenadas cilíndricas $(r,\theta,z)$:
+> $$V=\int_{0}^{2\pi}\int_{0}^{\pi/2}\int_{0}^{\cos r}r\,dz\,dr\,d\theta
+> =2\pi\int_{0}^{\pi/2}r\cos r\,dr=\pi(\pi-2).$$
+
+> [!success] Solución del Ejercicio 17
+> $\displaystyle\frac{2\pi}{3}$
+
+> [!success] Solución del Ejercicio 18
+> $4\pi$
+
+> [!success] Solución del Ejercicio 19
+> $\pi\left(e^{-1}-e^{-9}\right)$
+
+> [!success] Solución del Ejercicio 20
 > **(a)** $24\pi$
 >
 > **(b)** $\displaystyle\frac{8\pi}{105}$
 >
 > **(c)** $\displaystyle\pi\left(\frac{\sqrt{\pi}}{2}\operatorname{erfi}(2)-2\right)$
 
-> [!success] Solución del Ejercicio 17
+> [!success] Solución del Ejercicio 21
 > **(a)** $V=8\pi$
 >
 > **(b)** $\displaystyle V=\frac{5\pi}{6}$
 >
 > **(c)** $\displaystyle V=\frac{32}{9}$
 
-> [!success] Solución del Ejercicio 18
+> [!success] Solución del Ejercicio 22
 > **(a)** $\displaystyle\frac{128\pi}{5}$
 >
 > **(b)** $\displaystyle\frac{\pi}{4}$
 >
 > **(c)** $6\pi$
 
-> [!success] Solución del Ejercicio 19
+> [!success] Solución del Ejercicio 23
 > **(a)** $\displaystyle V=\frac{64\pi}{3}(2-\sqrt{2})$
 >
 > **(b)** $\displaystyle V=\frac{2\pi}{3}$
