@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-20T15:02:24.462+01:00","updated":"2026-12-20T13:45:35.823+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-21T07:29:12.653+01:00","updated":"2026-12-21T07:29:05.305+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|volver al índice]]
@@ -159,6 +159,9 @@ Se calculan de forma análoga a las dobles, usando el Teorema de Fubini.
     
 > [!example] Ejemplo: integral triple sobre una caja rectangular
 > Calcular la integral de la función $f(x,y,z) = x + yz$ sobre la caja $B = [0,1] \times [0,2] \times [0,1]$.
+>
+> ![calc-naut-tema04-caja-rectangular.png\|700](/img/user/imagenes/calc-naut-tema04-caja-rectangular.png)
+>
 > Al ser una caja rectangular, los límites son constantes. Podemos elegir cualquier orden. Usaremos el orden $dz\,dy\,dx$.
 >
 > $$I = \int_0^1 \int_0^2 \int_0^1 (x + yz) \, dz \, dy \, dx$$
@@ -176,6 +179,8 @@ Se calculan de forma análoga a las dobles, usando el Teorema de Fubini.
     $$\iiint_W f(x,y,z) \, dV = \int_a^b \left( \iint_{\Omega(z)} f(x,y,z) \, dA \right) dz$$
 > [!example] Ejemplo: integral triple sobre un tetraedro proyectando sobre el plano $xy$
 > Calcular $\iiint_W 2z\,dV$, donde $W$ es el tetraedro limitado por los planos coordenados $x=0$, $y=0$, $z=0$ y el plano $x+y+z=1$.
+>
+> ![calc-naut-tema04-tetraedro-proyeccion.png\|700](/img/user/imagenes/calc-naut-tema04-tetraedro-proyeccion.png)
 >
 > **1. Delimitamos el sólido y su proyección.** Para cada punto $(x,y)$ de la proyección, la coordenada $z$ va desde el plano inferior $z=0$ hasta el plano inclinado $z=1-x-y$. Por tanto, necesitamos $1-x-y\geq0$.
 >
