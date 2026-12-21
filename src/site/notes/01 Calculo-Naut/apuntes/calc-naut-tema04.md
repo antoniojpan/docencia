@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-15T11:29:57.451+01:00","updated":"2026-12-15T11:29:50.334+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04/","created":"2026-12-20T15:02:24.462+01:00","updated":"2026-12-20T13:45:35.823+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|volver al índice]]
@@ -172,55 +172,35 @@ Se calculan de forma análoga a las dobles, usando el Teorema de Fubini.
 - Sobre Regiones Generales: Si $W \subset \mathbb{R}^3$ se proyecta sobre una región $\Omega$ en el plano $XY$, y está limitada superior e inferiormente por $z=u_2(x,y)$ y $z=u_1(x,y)$:
     
     $$\iiint_W f(x,y,z) \, dV = \iint_{\Omega} \left( \int_{u_1(x,y)}^{u_2(x,y)} f(x,y,z) \, dz \right) dA$$
-    - Otra forma de hacerlo consiste en  proyectar sobre el eje $z$, dando lugar a un intervalo $[a,b]$, y luego integrar la sección horizontal (rebanadas) $\Omega_z$ resultante para cada $z$:
+    - Otra forma de hacerlo consiste en proyectar sobre el eje $z$, dando lugar a un intervalo $[a,b]$, y luego integrar la sección horizontal (rebanadas) $\Omega_z$ resultante para cada $z$:
     $$\iiint_W f(x,y,z) \, dV = \int_a^b \left( \iint_{\Omega(z)} f(x,y,z) \, dA \right) dz$$
-> [!example] Ejemplo: integral triple sobre un tetraedro mediante rebanadas
-> Imagina un tetraedro (una pirámide triangular) limitado por los planos coordenados ($x=0, y=0, z=0$) y el plano inclinado $x + y + z = 1$.
+> [!example] Ejemplo: integral triple sobre un tetraedro proyectando sobre el plano $xy$
+> Calcular $\iiint_W 2z\,dV$, donde $W$ es el tetraedro limitado por los planos coordenados $x=0$, $y=0$, $z=0$ y el plano $x+y+z=1$.
 >
-> El objetivo: Calcular $\iiint_W 2z \, dV$ usando el método de rebanadas horizontales.
+> **1. Delimitamos el sólido y su proyección.** Para cada punto $(x,y)$ de la proyección, la coordenada $z$ va desde el plano inferior $z=0$ hasta el plano inclinado $z=1-x-y$. Por tanto, necesitamos $1-x-y\geq0$.
 >
-> - **Límites de $z$:** El sólido va desde el suelo ($z=0$) hasta el pico más alto donde $x=0, y=0$, por lo que $z=1$. El intervalo es $[0,1]$.
-> - **La sección $\Omega(z)$:** Para un $z$ fijo, cortamos la pirámide horizontalmente. La forma resultante es un **triángulo** en el plano $XY$ limitado por $x=0$, $y=0$ y la recta $x+y = 1-z$ (despejando de la ecuación del plano).
+> Haciendo $z=0$ en la ecuación del plano inclinado obtenemos la recta $x+y=1$. Junto con $x=0$ e $y=0$, esta recta delimita la proyección triangular
+> $$\Omega=\{(x,y):0\leq x\leq1,\quad 0\leq y\leq1-x\}.$$
+> Así, el tetraedro se describe mediante
+> $$W=\{(x,y,z):(x,y)\in\Omega,\quad 0\leq z\leq1-x-y\}.$$
 >
-> Planteamiento:
+> **2. Planteamos la integral triple.** Integramos primero verticalmente y después sobre el triángulo $\Omega$:
+> $$I=\int_0^1\int_0^{1-x}\int_0^{1-x-y}2z\,dz\,dy\,dx.$$
 >
-> La integral se ve así: $\int_0^1 \left[ \iint_{\Omega(z)} f(x,y,z) \, dA \right] dz$
+> **3. Integramos respecto de $z$:**
+> $$\int_0^{1-x-y}2z\,dz
+> =\left[z^2\right]_{z=0}^{z=1-x-y}
+> =(1-x-y)^2.$$
+> La integral queda reducida a
+> $$I=\int_0^1\int_0^{1-x}(1-x-y)^2\,dy\,dx.$$
 >
-> 1. Resolvemos primero la integral doble (la rebanada):
+> **4. Integramos respecto de $y$:**
+> $$I=\int_0^1\left[-\frac{(1-x-y)^3}{3}\right]_{y=0}^{y=1-x}dx
+> =\frac13\int_0^1(1-x)^3\,dx.$$
 >
->    Como la función a integrar es $2z$, y dentro de la integral doble $z$ es una constante, podemos sacarla fuera de la integral interior:
->
->    $$\iint_{\Omega(z)} 2z \, dA = 2z \cdot \iint_{\Omega(z)} 1 \, dA = 2z \cdot \text{Área}(\Omega(z))$$
->
->    Nota: $\iint 1 dA$ es simplemente el área de la región.
->
->    La región $\Omega(z)$ es un triángulo rectángulo con catetos de longitud $(1-z)$.
->
->    $$\text{Área} = \frac{\text{base} \cdot \text{altura}}{2} = \frac{(1-z)(1-z)}{2} = \frac{(1-z)^2}{2}$$
->
->    Por tanto, el resultado de la integral interior es:
->
->    $$2z \cdot \frac{(1-z)^2}{2} = z(1-z)^2$$
->
-> 2. Resolvemos la integral exterior (respecto a $z$):
->
->    Ahora integramos ese resultado desde $z=0$ hasta $z=1$:
->
->    $$I = \int_0^1 z(1-z)^2 \, dz$$
->
->    Expandimos el binomio: $(1-z)^2 = 1 - 2z + z^2$. Multiplicamos por $z$:
->
->    $$I = \int_0^1 (z - 2z^2 + z^3) \, dz$$
->
->    Calculamos la primitiva:
->
->    $$\left[ \frac{z^2}{2} - \frac{2z^3}{3} + \frac{z^4}{4} \right]_0^1 = \frac{1}{2} - \frac{2}{3} + \frac{1}{4}$$
->
->    Mínimo común múltiplo (12):
->
->    $$\frac{6}{12} - \frac{8}{12} + \frac{3}{12} = \frac{1}{12}$$
->
-> **Resultado Final:** $\mathbf{\frac{1}{12}}$
+> **5. Integramos respecto de $x$:**
+> $$I=\frac13\left[-\frac{(1-x)^4}{4}\right]_0^1
+> =\boxed{\frac1{12}}.$$
 
 ### Aplicaciones en Sólidos (3D)
 
@@ -251,6 +231,27 @@ Dada una región sólida $W$ con función de densidad volumétrica $\rho(x,y,z)$
 > =\left[4y-y^2-\frac{4y^3}{3}+\frac{y^4}{2}\right]_0^1
 > =\boxed{\frac{13}{6}}.$$
 
+> [!example] Ejemplo: volumen entre dos superficies con una proyección trapezoidal
+> Calcula el volumen del sólido limitado por las superficies
+> $$z=2x^{2},\qquad z=6-x^{2},\qquad x+y=3,\qquad y=0.$$
+>
+> ![calc-naut-tema04-volumen-cartesiano-interseccion.png\|700](/img/user/imagenes/calc-naut-tema04-volumen-cartesiano-interseccion.png)
+>
+> **1. Determinamos la proyección sobre el plano $xy$.** Las dos superficies se cortan cuando
+> $$2x^{2}=6-x^{2}\quad\Longleftrightarrow\quad x^{2}=2
+> \quad\Longleftrightarrow\quad x=\pm\sqrt{2}.$$
+> En este intervalo, $6-x^{2}\geq2x^{2}$. Teniendo en cuenta los planos $y=0$ y $x+y=3$, la proyección es
+> $$R=\{(x,y):-\sqrt{2}\leq x\leq\sqrt{2},\quad 0\leq y\leq3-x\}.$$
+>
+> **2. Planteamos la integral triple.** Integrando primero respecto de $z$ y después respecto de $y$:
+> $$V=\int_{-\sqrt{2}}^{\sqrt{2}}\int_{0}^{3-x}\int_{2x^{2}}^{6-x^{2}}dz\,dy\,dx
+> =\int_{-\sqrt{2}}^{\sqrt{2}}(3-x)(6-3x^{2})\,dx.$$
+>
+> **3. Calculamos la integral.** Al desarrollar el integrando, los términos $-6x$ y $3x^{3}$ son impares y su integral sobre el intervalo simétrico se anula. Por tanto,
+> $$V=2\int_{0}^{\sqrt{2}}(18-9x^{2})\,dx
+> =2\left[18x-3x^{3}\right]_{0}^{\sqrt{2}}
+> =\boxed{24\sqrt{2}}.$$
+
 ## 3. Cambio de Variables
 ### Jacobiano
 Si un cambio de variables viene dado por $x=x(u,v)$ e $y=y(u,v)$, el Jacobiano de la transformación es:
@@ -268,6 +269,9 @@ Es un cambio de variable específico para simetría circular.
 > Imagina que queremos calcular la integral doble de la función $f(x, y) = x^2 + y^2$ sobre una región $D$, donde $D$ es un círculo centrado en el origen con radio 2.
 >
 > $$I = \iint_D (x^2 + y^2) \, dA$$
+>
+> ![calc-naut-tema04-polares-disco.png\|500](/img/user/imagenes/calc-naut-tema04-polares-disco.png)
+>
 > Si intentáramos resolver esto con $x$ e $y$, la integral se vería así:
 > $$\int_{-2}^{2} \int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}} (x^2 + y^2) \, dy \, dx$$
 >
@@ -306,6 +310,27 @@ Extensión de las polares a 3D. Útil para cilindros, conos, paraboloides.
 - **Relación útil:** $x^2 + y^2 = r^2$
     
 - **Elemento de volumen:** $dV = r \, dz \, dr \, d\theta$
+
+> [!example] Ejemplo: volumen entre dos paraboloides de revolución
+> Calcula el volumen del sólido limitado por las superficies
+> $$z=2+x^{2}+y^{2},\qquad z=6-x^{2}-y^{2}.$$
+>
+> ![calc-naut-tema04-volumen-radial-interseccion.png\|700](/img/user/imagenes/calc-naut-tema04-volumen-radial-interseccion.png)
+>
+> **1. Hallamos la proyección del sólido.** En coordenadas cilíndricas, las superficies son $z=2+r^{2}$ y $z=6-r^{2}$. Se cortan cuando
+> $$2+r^{2}=6-r^{2}\quad\Longleftrightarrow\quad r^{2}=2.$$
+> Como $r\geq0$, la intersección se proyecta sobre la circunferencia $r=\sqrt{2}$ y la proyección del sólido es el disco
+> $$D=\{(r,\theta):0\leq r\leq\sqrt{2},\quad 0\leq\theta\leq2\pi\}.$$
+> Dentro de este disco, la superficie superior es $z=6-r^{2}$ y la inferior, $z=2+r^{2}$.
+>
+> **2. Expresamos el volumen en coordenadas cilíndricas.** No olvidamos el factor $r$ del Jacobiano:
+> $$V=\int_{0}^{2\pi}\int_{0}^{\sqrt{2}}\int_{2+r^{2}}^{6-r^{2}}r\,dz\,dr\,d\theta
+> =\int_{0}^{2\pi}\int_{0}^{\sqrt{2}}(4-2r^{2})r\,dr\,d\theta.$$
+>
+> **3. Integramos:**
+> $$V=2\pi\int_{0}^{\sqrt{2}}(4r-2r^{3})\,dr
+> =2\pi\left[2r^{2}-\frac{r^{4}}{2}\right]_{0}^{\sqrt{2}}
+> =\boxed{4\pi}.$$
     
 
 ### Coordenadas Esféricas (en 3D)
@@ -323,7 +348,41 @@ Extensión de las polares a 3D. Útil para cilindros, conos, paraboloides.
 - **Relaciones útiles:** $x^2 + y^2 + z^2 = \rho^2$, $x^2 + y^2 = \rho^2 \sin^2 \phi$
     
 - **Elemento de volumen (Jacobiano = $\rho^2 \sin \phi$):** $dV = \rho^2 \sin \phi \, d\rho \, d\phi \, d\theta$
-    
+
+> [!example] Ejemplo: volumen en coordenadas esféricas
+> Calcula el volumen del sólido $W$ interior a la esfera
+> $$x^{2}+y^{2}+z^{2}=2z$$
+> y situado por encima del cono $z=\sqrt{x^{2}+y^{2}}$.
+>
+> ![calc-naut-tema04-esfericas-esfera-cono.png\|700](/img/user/imagenes/calc-naut-tema04-esfericas-esfera-cono.png)
+>
+> **1. Describimos el sólido en coordenadas esféricas.** La ecuación de la esfera se transforma en
+> $$\rho^{2}=2\rho\cos\phi\quad\Longleftrightarrow\quad \rho=2\cos\phi,$$
+> donde $\rho=0$ corresponde al origen. Por tanto, para cada dirección $(\theta,\phi)$, el radio varía entre $0$ y $2\cos\phi$.
+>
+> En el cono, la condición $z\geq\sqrt{x^{2}+y^{2}}$ se escribe como
+> $$\rho\cos\phi\geq\rho\sin\phi
+> \quad\Longleftrightarrow\quad \phi\leq\frac{\pi}{4},$$
+> usando que $0\leq\phi\leq\pi/2$ en la región considerada. Como hay simetría de revolución alrededor del eje $z$, los límites son
+> $$0\leq\theta\leq2\pi,\qquad
+> 0\leq\phi\leq\frac{\pi}{4},\qquad
+> 0\leq\rho\leq2\cos\phi.$$
+>
+> **2. Planteamos la integral.** Incluimos el Jacobiano $\rho^{2}\sin\phi$:
+> $$V=\int_{0}^{2\pi}\int_{0}^{\pi/4}\int_{0}^{2\cos\phi}
+> \rho^{2}\sin\phi\,d\rho\,d\phi\,d\theta.$$
+>
+> **3. Integramos primero respecto de $\rho$:**
+> $$V=\int_{0}^{2\pi}\int_{0}^{\pi/4}
+> \left[\frac{\rho^{3}}{3}\right]_{0}^{2\cos\phi}\sin\phi\,d\phi\,d\theta
+> =\frac{8}{3}\int_{0}^{2\pi}\int_{0}^{\pi/4}
+> \cos^{3}\phi\,\sin\phi\,d\phi\,d\theta.$$
+>
+> **4. Integramos respecto de $\phi$ y de $\theta$:**
+> $$V=\frac{8}{3}\int_{0}^{2\pi}
+> \left[-\frac{\cos^{4}\phi}{4}\right]_{0}^{\pi/4}d\theta
+> =\frac{16\pi}{3}\left(\frac14-\frac1{16}\right)
+> =\boxed{\pi}.$$
 
 ---
 
