@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04-ej/","created":"2026-12-15T07:59:08.317+01:00","updated":"2026-12-15T07:59:06.233+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/01-calculo-naut/apuntes/calc-naut-tema04-ej/","created":"2026-12-15T07:59:08.317+01:00","updated":"2026-12-22T12:15:59.357+01:00","dg-note-properties":{}}
 ---
 
 [[01 Calculo-Naut/calc-naut-indice\|Volver al índice]]
@@ -84,7 +84,7 @@
 > **(e)** $\displaystyle\iiint_{\Omega}z e^{x+y}\,dx\,dy\,dz$, donde $\Omega=[0,1]\times[0,1]\times[0,1]$.
 
 > [!question] Ejercicio 11
-> Calcula la integral $\iiint_{\Omega}x^{2}\cos x\,dx\,dy\,dz$, donde $\Omega$ es la región limitada por los planos
+> Calcula la integral $\iiint_{\Omega}x^{2}\,dx\,dy\,dz$, donde $\Omega$ es la región limitada por los planos
 > $$z=0,\qquad z=\pi,\qquad y=0,\qquad x=0,\qquad x+y=1.$$
 > Dibuja la región de integración.
 
@@ -239,7 +239,7 @@
 > **(e)** $\displaystyle\frac{(e-1)^{2}}{2}$
 
 > [!success] Solución del Ejercicio 11
-> $\pi\left(4\sin1+5\cos1-6\right)$
+> $\pi/12$
 
 > [!success] Solución del Ejercicio 12
 > **(a)** $\displaystyle V=\frac{32\pi}{3}(8-3\sqrt{3})$
