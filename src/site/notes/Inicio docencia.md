@@ -1,5 +1,5 @@
 ---
-{"dg-publish":true,"permalink":"/inicio-docencia/","tags":["gardenEntry"],"created":"2026-11-27T10:27:19.374+01:00","updated":"2026-11-27T10:27:10.042+01:00","dg-note-properties":{}}
+{"dg-publish":true,"permalink":"/inicio-docencia/","tags":["gardenEntry"],"created":"2026-11-27T10:27:19.374+01:00","updated":"2026-12-26T11:31:14.003+01:00","dg-note-properties":{}}
 ---
 
 # Material docencia
